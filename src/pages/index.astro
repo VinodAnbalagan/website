@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import KeepsakeHero from '../components/KeepsakeHero.astro';
-import { site, links, banner, themes, news, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
+import { site, links, banner, themes, news, unlearn, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
 
 const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
@@ -24,6 +24,20 @@ const work = [
     href: project.anchor,
     thumb: 'notch',
     tags: [{ label: 'Abstract', href: project.anchor }, { label: 'Lab', href: '/lab' }],
+  },
+  {
+    title: unlearn.title,
+    sub: 'Auditing unlearning in English and Tamil: did the model really forget, or just learn to hide the answer? Facts silenced in English were still answered in Tamil, 34 of 34.',
+    status: 'Lexsi Labs AI Safety & Alignment Hackathon · Nov 2026',
+    href: '/research#unlearning',
+    thumb: unlearn.thumb,
+    tags: [
+      { label: 'Interactive Space', href: unlearn.space },
+      { label: 'Article', href: unlearn.article },
+      { label: 'Code', href: unlearn.code },
+      { label: 'Models', href: unlearn.models },
+      { label: 'Data and logs', href: unlearn.data },
+    ],
   },
   {
     title: 'CulturalRiddles',

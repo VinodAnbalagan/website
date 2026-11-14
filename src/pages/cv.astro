@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, links, arxiv, riddles } from '../data/site';
+import { site, links, arxiv, riddles, unlearn } from '../data/site';
 
 // Content mirrors Resume_Vinod_Anbalagan (Oct 2026). Phone number intentionally left off the web version.
 const HF = 'https://huggingface.co/';
@@ -63,6 +63,23 @@ const experience = [
 ];
 
 const projects = [
+  {
+    title: 'Where Does Forgotten Knowledge Go? Auditing Unlearning in English and Tamil',
+    org: 'Lexsi Labs AI Safety & Alignment Hackathon (with Cohere Labs, Hugging Face)',
+    date: 'Nov 2026',
+    points: [
+      'Built a controlled bilingual testbed (96 invented people, a never-learned twin model) to test whether unlearning removes knowledge or only hides it; chained CircuitKIT circuit discovery with SafeTune NPO unlearning on Tiny Aya Global.',
+      'Found that 34/34 facts silenced in English were still answered in Tamil, and that unlearned models suppress answers below a never-learned baseline (Jacobian-lens top-10 access 0 to 21% vs 83 to 93%), a detectable trace of unlearning.',
+      'Pre-registered every run; validated the automatic judge against 2,022 blind human labels (κ 0.96); published models, data, all run logs and an interactive explainer.',
+    ],
+    links: [
+      { label: 'Space', href: unlearn.space },
+      { label: 'Code', href: unlearn.code },
+      { label: 'Article', href: unlearn.article },
+      { label: 'Models', href: unlearn.models },
+      { label: 'Data and logs', href: unlearn.data },
+    ] as Link[],
+  },
   {
     title: 'Gridline & Prism: Vision-Language Fine-Tuning for Chart QA',
     org: 'Adaption Labs AutoScientist Challenge · 2nd Place',

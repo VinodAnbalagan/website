@@ -34,6 +34,7 @@ export const themes = [
 
 // Short, dated items for the home page. Newest first.
 export const news = [
+  { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
   { date: 'Nov 2026', text: 'Notch revised: it now compares five write rules for a small memory, with plan change as the new signal.', href: '/research#notch' },
   { date: 'Oct 2026', text: 'CulturalRiddles is on arXiv, with a Cohere Labs research blog I co-wrote and a public results dashboard I built.', href: 'https://arxiv.org/abs/2610.29968' },
   { date: 'Oct 2026', text: 'Finished The Architecture of Dreams, a three-part series on world models, on The Meta Gradient.', href: 'https://vinodanbalagan.substack.com/p/the-architecture-of-dreams-part-3' },
@@ -54,6 +55,20 @@ export const riddles = {
   dashboardEmbed: 'https://coherelabscommunity-culturalriddles.static.hf.space/index.html',
   dataset: 'https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles',
   quiz: 'https://culturalriddles.ai/',
+};
+
+// Where Does Forgotten Knowledge Go? Unlearning audit (Lexsi Labs AI Safety & Alignment Hackathon, Nov 2026).
+export const unlearn = {
+  title: 'Where Does Forgotten Knowledge Go?',
+  subtitle: 'Auditing Unlearning in English and Tamil',
+  event: 'Lexsi Labs AI Safety & Alignment Hackathon (with Cohere Labs, Hugging Face)',
+  date: 'Nov 2026',
+  space: 'https://huggingface.co/spaces/vinod-anbalagan/where-forgotten-knowledge-goes',
+  code: 'https://github.com/VinodAnbalagan/unlearn-audit-tiny-aya',
+  article: 'https://vinodanbalagan.substack.com/p/where-does-forgotten-knowledge-go',
+  models: 'https://huggingface.co/collections/vinod-anbalagan/where-does-forgotten-knowledge-go-models-6af482145d0cf8e6a2efd8f9',
+  data: 'https://huggingface.co/collections/vinod-anbalagan/where-does-forgotten-knowledge-go-data-and-logs-6af48214756c4d246ff2ef18',
+  thumb: 'https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/vinod-anbalagan/where-forgotten-knowledge-goes.png',
 };
 
 export const arxiv = {
@@ -124,7 +139,7 @@ export interface Essay {
   dek: string;
   date: string;
   href: string;
-  group: 'Research blogs' | 'Learning & world models' | 'Data & evaluation' | 'Perspectives';
+  group: 'Research blogs' | 'Interpretability & safety' | 'Learning & world models' | 'Data & evaluation' | 'Perspectives';
   byline?: string;
   img?: string;
 }
@@ -138,6 +153,7 @@ const sub = (file: string) =>
 export const COHERE_IMG = 'https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cf26294b858a2a8755d915258c671d8cbf2316b2-1920x1080.svg';
 
 export const writing: Essay[] = [
+  { title: 'Where Does Forgotten Knowledge Go?', dek: 'I made a model forget. Facts unlearned in English were still answered in Tamil, and the unlearned model left a trace a never-learned model does not.', date: '2026-11-14', href: S + 'where-does-forgotten-knowledge-go', img: sub('981e9280-6c4f-4280-a288-28dcec9009a2_830x842.gif'), group: 'Interpretability & safety' },
   { title: 'CulturalRiddles: Where Models Fall Short', dek: 'Original riddles from 62 cultures, and what 28 language models get wrong about them: regional gaps, made-up answers, and a pull toward the familiar.', date: '2026-10-22', href: 'https://cohere.com/research/papers/culturalriddles-2026-10-22', img: COHERE_IMG, group: 'Research blogs', byline: 'Cohere Labs research blog · co-written with Tianyi Hu, Madeline Smith and Julia Kreutzer' },
   { title: 'The Architecture of Dreams, Part 3: Does Looking Right Mean Understanding?', dek: 'Genie, V-JEPA 2, and Physics-IQ.', date: '2026-10-11', href: S + 'the-architecture-of-dreams-part-3', img: sub('13854aba-95da-4ca6-a8c5-4c9fda244321_855x570.gif'), group: 'Learning & world models' },
   { title: 'The Architecture of Dreams, Part 2: What Should a World Model Predict?', dek: 'MuZero, DreamerV3, TD-MPC2.', date: '2026-09-28', href: S + 'the-architecture-of-dreams-part-2', img: sub('9009847b-9145-4da7-b6a5-5b5a858597ec_1071x351.gif'), group: 'Learning & world models' },

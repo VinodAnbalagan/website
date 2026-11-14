@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { links, arxiv, riddles, project, paperLab } from '../data/site';
+import { links, arxiv, riddles, project, paperLab, unlearn } from '../data/site';
 
 const ways = [
   ['Controlled tasks', 'Environments with ground-truth state, built so the question has a checkable answer.'],
@@ -9,7 +9,7 @@ const ways = [
   ['Stated first', 'Hypotheses written down before results, and negative results reported.'],
 ];
 ---
-<Base title="Research" description="Notch, a study of what a world-model planner should write into a small memory, and CulturalRiddles, a multicultural riddles benchmark.">
+<Base title="Research" description="Notch, a study of what a world-model planner should write into a small memory; an audit of unlearning in English and Tamil; and CulturalRiddles, a multicultural riddles benchmark.">
   <header class="page-head narrow">
     <p class="eyebrow">Research</p>
     <h1>What does a planning agent need to remember?</h1>
@@ -58,6 +58,36 @@ const ways = [
     </p>
     <p class="meta">JEPA world model · latent planning · write rules for a fixed memory · simulation first, then a robot arm</p>
     <p class="note">The animation on the <a href="/">home page</a> sketches one of the five rules, surprise. It is an illustration, not model output.</p>
+  </article>
+
+  <article id="unlearning" class="narrow paper reveal">
+    <div class="tags">
+      <span class="pill live">Nov 2026</span>
+      <span class="pill">Unlearning · interpretability</span>
+      <span class="pill">Pre-registered</span>
+    </div>
+    <h2>{unlearn.title}</h2>
+    <p class="subtitle">{unlearn.subtitle}. Did the model really forget, or just learn to hide the answer?</p>
+    <p class="venue mono">{unlearn.event}</p>
+
+    <p>
+      A controlled bilingual testbed: 96 invented people taught to a small multilingual model, Tiny Aya Global,
+      plus a twin model that never learned them. Circuit discovery with CircuitKIT located where the facts live;
+      SafeTune NPO unlearning then removed them in English. The question was whether unlearning removes
+      knowledge or only hides it.
+    </p>
+    <ul class="role">
+      <li>All 34 facts silenced in English were still answered in Tamil.</li>
+      <li>Unlearned models suppress answers below the never-learned baseline (Jacobian-lens top-10 access 0 to 21%, against 83 to 93%): a detectable trace that unlearning happened.</li>
+      <li>Every run was pre-registered; the automatic judge was validated against 2,022 blind human labels (κ 0.96).</li>
+    </ul>
+    <p class="links">
+      <a class="chip" href={unlearn.space} target="_blank" rel="noopener">Interactive Space ↗</a>
+      <a class="chip" href={unlearn.article} target="_blank" rel="noopener">Article ↗</a>
+      <a class="chip" href={unlearn.code} target="_blank" rel="noopener">Code ↗</a>
+      <a class="chip" href={unlearn.models} target="_blank" rel="noopener">Models ↗</a>
+      <a class="chip" href={unlearn.data} target="_blank" rel="noopener">Data and every run log ↗</a>
+    </p>
   </article>
 
   <article id="culturalriddles" class="narrow paper reveal">
