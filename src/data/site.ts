@@ -34,6 +34,7 @@ export const themes = [
 
 // Short, dated items for the home page. Newest first.
 export const news = [
+  { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
   { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
   { date: 'Nov 2026', text: 'Notch revised: it now compares five write rules for a small memory, with plan change as the new signal.', href: '/research#notch' },
   { date: 'Oct 2026', text: 'CulturalRiddles is on arXiv, with a Cohere Labs research blog I co-wrote and a public results dashboard I built.', href: 'https://arxiv.org/abs/2610.29968' },
@@ -55,6 +56,17 @@ export const riddles = {
   dashboardEmbed: 'https://coherelabscommunity-culturalriddles.static.hf.space/index.html',
   dataset: 'https://huggingface.co/datasets/CohereLabsCommunity/CulturalRiddles',
   quiz: 'https://culturalriddles.ai/',
+};
+
+// Trust Horizon: when do world-model dreams break? (Stanford probability for AI, final project, Nov 2026)
+export const trust = {
+  title: 'Trust Horizon',
+  question: 'When do world-model dreams break?',
+  context: "Final project, Stanford's probability for AI course",
+  date: 'Nov 2026',
+  app: 'https://vinodanbalagan.github.io/trust-horizon/',
+  code: 'https://github.com/VinodAnbalagan/trust-horizon',
+  thumb: '/img/trust-horizon.svg',
 };
 
 // Where Does Forgotten Knowledge Go? Unlearning audit (Lexsi Labs AI Safety & Alignment Hackathon, Nov 2026).

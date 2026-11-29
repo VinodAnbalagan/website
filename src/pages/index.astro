@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import KeepsakeHero from '../components/KeepsakeHero.astro';
-import { site, links, banner, themes, news, unlearn, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
+import { site, links, banner, themes, news, unlearn, trust, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
 
 const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
@@ -24,6 +24,18 @@ const work = [
     href: project.anchor,
     thumb: 'notch',
     tags: [{ label: 'Abstract', href: project.anchor }, { label: 'Lab', href: '/lab' }],
+  },
+  {
+    title: trust.title,
+    sub: 'When do world-model dreams break? Over 1,200 dreams, a world model\'s own uncertainty signals proved good alarms, not forecasts: they rank risky tasks well but give no warning before the median break.',
+    status: `${trust.context} · ${trust.date}`,
+    href: trust.app,
+    thumb: trust.thumb,
+    tags: [
+      { label: 'Interactive explainer', href: trust.app },
+      { label: 'Code', href: trust.code },
+      { label: 'Details', href: '/research#trust-horizon' },
+    ],
   },
   {
     title: unlearn.title,

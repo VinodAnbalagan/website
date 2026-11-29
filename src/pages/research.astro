@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { links, arxiv, riddles, project, paperLab, unlearn } from '../data/site';
+import { links, arxiv, riddles, project, paperLab, unlearn, trust } from '../data/site';
 
 const ways = [
   ['Controlled tasks', 'Environments with ground-truth state, built so the question has a checkable answer.'],
@@ -9,7 +9,7 @@ const ways = [
   ['Stated first', 'Hypotheses written down before results, and negative results reported.'],
 ];
 ---
-<Base title="Research" description="Notch, a study of what a world-model planner should write into a small memory; an audit of unlearning in English and Tamil; and CulturalRiddles, a multicultural riddles benchmark.">
+<Base title="Research" description="Notch, a study of what a world-model planner should write into a small memory; Trust Horizon, on when world-model dreams break; an audit of unlearning in English and Tamil; and CulturalRiddles, a multicultural riddles benchmark.">
   <header class="page-head narrow">
     <p class="eyebrow">Research</p>
     <h1>What does a planning agent need to remember?</h1>
@@ -58,6 +58,34 @@ const ways = [
     </p>
     <p class="meta">JEPA world model · latent planning · write rules for a fixed memory · simulation first, then a robot arm</p>
     <p class="note">The animation on the <a href="/">home page</a> sketches one of the five rules, surprise. It is an illustration, not model output.</p>
+  </article>
+
+  <article id="trust-horizon" class="narrow paper reveal">
+    <div class="tags">
+      <span class="pill live">{trust.date}</span>
+      <span class="pill">World models · uncertainty</span>
+      <span class="pill">Pre-registered</span>
+    </div>
+    <h2>{trust.title}</h2>
+    <p class="subtitle">{trust.question}</p>
+    <p class="venue mono">{trust.context}</p>
+
+    <p>
+      A world model imagines the future one frame at a time, and sooner or later the dream goes wrong.
+      Hansen and Wang (2026) showed that a world model's own uncertainty signals flag which tasks hallucinate.
+      Trust Horizon asks the probability question: at any moment of a dream, what is the chance it is about to
+      break, and how long can it be trusted?
+    </p>
+    <ul class="role">
+      <li>The signals are good alarms, not forecasts. They rank risky tasks well (rank correlation 0.84, reproducing the paper), and within a task pick out the broken dream of a pair 72% of the time.</li>
+      <li>A break usually comes with no warning: zero steps before the median break.</li>
+      <li>On the 10 tasks the model never trained on, opened once from a sealed test set, 86% of dreams break and the forecast does no better than a coin flip.</li>
+    </ul>
+    <p class="meta">1,200 dreams from a 350M-parameter world model · MMBench2 data (CC BY 4.0) · guesses written down before seeing data</p>
+    <p class="links">
+      <a class="chip" href={trust.app} target="_blank" rel="noopener">Interactive explainer ↗</a>
+      <a class="chip" href={trust.code} target="_blank" rel="noopener">Code ↗</a>
+    </p>
   </article>
 
   <article id="unlearning" class="narrow paper reveal">

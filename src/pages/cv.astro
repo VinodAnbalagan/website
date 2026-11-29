@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, links, arxiv, riddles, unlearn } from '../data/site';
+import { site, links, arxiv, riddles, unlearn, trust } from '../data/site';
 
 // Content mirrors Resume_Vinod_Anbalagan (Oct 2026). Phone number intentionally left off the web version.
 const HF = 'https://huggingface.co/';
@@ -63,6 +63,20 @@ const experience = [
 ];
 
 const projects = [
+  {
+    title: 'Trust Horizon: When Do World-Model Dreams Break?',
+    org: "Final project, Stanford's probability for AI course",
+    date: 'Nov 2026',
+    points: [
+      'Turned a world model\'s own uncertainty signals into a probability forecast of when an imagined rollout breaks from reality, over 1,200 dreams from a 350M-parameter world model on MMBench2 (Hansen and Wang, 2026).',
+      'Reproduced the paper\'s task ranking (rank correlation 0.84) and showed the signals separate broken from sound dreams 72% of the time, but give zero steps of warning before the median break; on 10 sealed unseen tasks, 86% of dreams broke and the forecast was no better than chance.',
+      'Pre-registered predictions and measurement decisions before each phase; published an interactive explainer with real and dreamed frames, calibration and survival curves.',
+    ],
+    links: [
+      { label: 'Interactive explainer', href: trust.app },
+      { label: 'Code', href: trust.code },
+    ] as Link[],
+  },
   {
     title: 'Where Does Forgotten Knowledge Go? Auditing Unlearning in English and Tamil',
     org: 'Lexsi Labs AI Safety & Alignment Hackathon (with Cohere Labs, Hugging Face)',

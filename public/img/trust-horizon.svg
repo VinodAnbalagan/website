@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="TRUST HORIZON · WHEN DO DREAMS BREAK?">
+  <style>
+    .mono { font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b8b92; letter-spacing: 1.8px; }
+    .small { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b8b92; }
+    .big { font: 500 64px Georgia, 'Times New Roman', serif; fill: #16161a; }
+    .serif { font: 22px Georgia, 'Times New Roman', serif; fill: #4a4a50; }
+    .ser-s { font: 17px Georgia, 'Times New Roman', serif; fill: #4a4a50; }
+    .dreamline { animation: march 2.4s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -26 } }
+  </style>
+  <rect x="1" y="1" width="798" height="448" rx="18" fill="#fbfbfa" stroke="#e2e2e7" stroke-width="2"/>
+  <text x="36" y="52" class="mono">TRUST HORIZON · WHEN DO DREAMS BREAK?</text>
+
+  <text x="36" y="104" class="ser-s">what really happened</text>
+  <path d="M 40 190 C 140 150, 220 230, 320 190 S 500 150, 600 200 S 720 230, 764 190" fill="none" stroke="#16161a" stroke-width="2.6"/>
+  <path class="dreamline" d="M 40 190 C 140 150, 220 230, 320 192 S 470 190, 560 250 S 690 330, 764 320" fill="none" stroke="#a8321c" stroke-width="2.6" stroke-dasharray="7 6"/>
+  <text style="fill:#a8321c" x="470" y="300" class="ser-s">what it imagined</text>
+  <!-- gap chart -->
+  <line x1="40" y1="400" x2="764" y2="400" stroke="#e2e2e7" stroke-width="1.5"/>
+  <line x1="40" y1="372" x2="764" y2="372" stroke="#a8321c" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>
+  <text x="44" y="366" class="small">break line</text>
+  <g fill="#8b8b92">
+    <rect x="60"  y="394" width="18" height="6"/><rect x="110" y="392" width="18" height="8"/><rect x="160" y="393" width="18" height="7"/>
+    <rect x="210" y="390" width="18" height="10"/><rect x="260" y="391" width="18" height="9"/><rect x="310" y="388" width="18" height="12"/>
+    <rect x="360" y="386" width="18" height="14"/><rect x="410" y="384" width="18" height="16"/>
+  </g>
+  <g fill="#a8321c">
+    <rect x="460" y="368" width="18" height="32"/><rect x="510" y="360" width="18" height="40"/><rect x="560" y="352" width="18" height="48"/>
+    <rect x="610" y="350" width="18" height="50"/><rect x="660" y="346" width="18" height="54"/><rect x="710" y="344" width="18" height="56"/>
+  </g>
+  <text x="470" y="104" class="big" style="fill:#16161a;font-size:44px">0 steps</text>
+  <text x="472" y="132" class="small">of warning before the median break</text>
+
+</svg>
