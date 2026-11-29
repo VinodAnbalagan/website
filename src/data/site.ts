@@ -5,15 +5,15 @@ export const site = {
   role: 'ML engineer · independent researcher · Toronto',
   headline: 'ML Engineer & Independent Researcher · World Models, Robot Learning & Representation Learning',
   identity:
-    'World models as the basis for robot control, and the memory a planning agent needs to act in real time.',
+    'World models and robot learning: how an agent learns a model of the world, and how it uses that model to act.',
   description:
-    'Vinod Anbalagan: ML engineer and independent researcher working on world models for robot control, memory for real-time planning, and evaluation.',
+    'Vinod Anbalagan: ML engineer and independent researcher working on world models, robot learning and evaluation.',
   email: 'vinodanbalagan@gmail.com',
   // Put your headshot at public/me.jpg (square works best). Until then a placeholder is shown.
   photo: '/me.jpg',
   about: [
-    'I’m interested in world models as the basis for robot control, and especially in memory: what a planning agent needs to remember, and how to keep that memory small enough to plan in real time.',
-    'More broadly, I want to work on world models that adapt, where agents organise and refine what they keep as tasks and environments change.',
+    'I work on world models and robot learning: how an agent learns a model of the world, and how it uses that model to plan and act.',
+    'I want to explore different world-model architectures and learning algorithms, and test them where it matters most, on robots.',
   ],
   openTo:
     'Open to research engineer, research assistant, and research internship opportunities, as well as funded MS/PhD positions, in world models, embodied AI and robot learning, representation learning, multimodal AI, and scientific ML.',
@@ -27,9 +27,9 @@ export const banner = {
 };
 
 export const themes = [
-  { title: 'World models for robot control', text: 'Planning inside a learned model of the world, from pixels, as the basis for acting, with speed counted alongside success.' },
-  { title: 'Memory for real-time planning', text: 'What a planning agent needs to remember, what should decide it, and how small that memory can stay.' },
-  { title: 'World models that adapt', text: 'Agents that organise and refine what they keep as tasks and environments change.' },
+  { title: 'World models', text: 'Learning models of the world that agents can plan and act with, and checking what those models really capture.' },
+  { title: 'Architectures and learning algorithms', text: 'How different model designs and training methods change what a world model learns, and how well it holds up.' },
+  { title: 'Robot learning', text: 'Robots are where world models meet physics, real time and limited compute, so they are where ideas get tested.' },
 ];
 
 // Short, dated items for the home page. Newest first.
