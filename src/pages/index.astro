@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import KeepsakeHero from '../components/KeepsakeHero.astro';
 import { site, links, banner, themes, news, unlearn, trust, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
 
 const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
@@ -89,10 +88,6 @@ const work = [
       including a new one: whether an observation changed the plan. Reliability and planning speed are measured
       together, on tasks that cannot be solved from the current camera frame.
     </p>
-  </section>
-
-  <section class="narrow figure-block">
-    <KeepsakeHero />
   </section>
 
   <section class="narrow block-s">
@@ -186,7 +181,6 @@ const work = [
 
   .about p { font-size: 1.12rem; line-height: 1.65; }
   .about .now { color: var(--ink-soft); }
-  .figure-block { margin: 1.6rem auto 0; }
 
   .block-s { margin-top: clamp(2.8rem, 6vw, 4rem); }
   .sec { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); margin: 0 0 1.2rem; }
