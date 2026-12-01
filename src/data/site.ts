@@ -34,9 +34,9 @@ export const themes = [
 
 // Short, dated items for the home page. Newest first.
 export const news = [
+  { date: 'Nov 2026', text: 'Notch, a case study: a world-model planner\'s changes of plan detect real events, but mostly track its own noise and uncertainty. Write-up, code and data are public.', href: 'https://vinodanbalagan.github.io/notch/' },
   { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
   { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
-  { date: 'Nov 2026', text: 'Notch revised: it now compares five write rules for a small memory, with plan change as the new signal.', href: '/research#notch' },
   { date: 'Oct 2026', text: 'CulturalRiddles is on arXiv, with a Cohere Labs research blog I co-wrote and a public results dashboard I built.', href: 'https://arxiv.org/abs/2610.29968' },
   { date: 'Oct 2026', text: 'Finished The Architecture of Dreams, a three-part series on world models, on The Meta Gradient.', href: 'https://vinodanbalagan.substack.com/p/the-architecture-of-dreams-part-3' },
   { date: '2026', text: '2nd place, Data and Visualization track, Adaption Labs AutoScientist Challenge.', href: '/cv' },
@@ -88,63 +88,15 @@ export const arxiv = {
   url: 'https://arxiv.org/abs/2610.29968',// e.g. 'https://arxiv.org/abs/2610.12345'
 };
 
-export type Status = 'planned' | 'next' | 'building' | 'shipped';
-
-// The current research project. Rename it here and the Lab, home and research pages follow.
+// Notch: a completed case study on what a world-model planner's changes of plan measure.
 export const project = {
   name: 'Notch',
-  question: 'What should a robot remember?',
-  paperTitle: 'What Should a Robot Remember? Plan Change as a Write Signal for Lean Memory in World-Model Planning',
+  question: 'What does a change of plan measure?',
   anchor: '/research#notch',
+  page: 'https://vinodanbalagan.github.io/notch/',
+  code: 'https://github.com/VinodAnbalagan/notch',
+  thumb: '/img/notch.svg',
 };
-
-export interface LabProject {
-  n: string;
-  title: string;
-  question: string;
-  ladder?: string;
-  theme: string;
-  status: Status;
-  href?: string; // set once the article exists, e.g. '/lab/01-the-baseline'
-}
-
-// Section 1: the six steps that make up the Notch paper, in order.
-export const paperLab: LabProject[] = [
-  { n: '01', title: 'The Baseline', theme: 'Foundations', status: 'building',
-    question: 'Reproduce LeWorldModel, a small JEPA world model that plans from pixels, on one of its tasks. Measure success rate and planning time per decision on my own hardware, and check whether the planner can show the plan it held before and after each new observation.',
-    ladder: 'planning horizon 5 → 10 → 20 steps' },
-  { n: '02', title: 'Tasks That Need Memory', theme: 'Environment', status: 'next',
-    question: 'Hidden-state tasks, where the outcome of an action depends on something no longer visible: a controlled diagnostic task and a standard benchmark task, the shell game. Does the memoryless planner fail and an oracle given the hidden state succeed, as they should?',
-    ladder: 'information hidden for short → medium → long' },
-  { n: '03', title: 'The Signal Audit', theme: 'Signals', status: 'planned',
-    question: "Before building any memory: log two signals, the world model's surprise and whether each observation changed the plan, and compare them with labelled moments that matter, including under distractors, recolouring and repeated frames. Which signal marks what is worth remembering?",
-    ladder: 'change that matters → distractor → appearance only → own progress' },
-  { n: '04', title: 'Remembering Everything', theme: 'Memory', status: 'planned',
-    question: 'The expensive answers: stack recent frames, give the predictor a recurrent state, add always-on learned slots, or keep every past state and attend over all of it, plus an oracle handed the hidden state. These set the ceiling and the price.',
-    ladder: 'history length 4 → 16 → full episode' },
-  { n: '05', title: 'The Write Rule', theme: 'Selection', status: 'planned',
-    question: 'One model, one memory budget, five rules for what gets written: time, chance, surprise, plan change, and surprise weighted by plan change. Which fills a small memory best, and does what it keeps really guide the plan?',
-    ladder: 'time → chance → surprise → plan change → both' },
-  { n: '06', title: 'The Price of Memory', theme: 'Speed', status: 'planned',
-    question: 'Success rate against planning time per decision as episodes get longer, for every memory variant, over several seeds. Where does each kind of memory sit on the trade-off between reliability and speed?',
-    ladder: 'episode length short → long → very long' },
-];
-
-// Section 2: experiments that come after the paper.
-export const afterLab: { title: string; note?: string }[] = [
-  { title: 'On a Real Arm', note: 'The same planner and memory on a low-cost arm with a camera' },
-  { title: 'Another Body', note: 'The same memory, unchanged, on a simulated drone' },
-  { title: 'Lessons Across Episodes', note: 'Distilled experience in a compact graph, recalled only when needed' },
-  { title: 'Memory in the World', note: 'Can an agent learn to leave itself traces in the scene?' },
-  { title: 'Many Bodies', note: 'A leader steering followers through a learned world model' },
-];
-
-export const labPrinciples = [
-  ['One question', 'Isolate a single mechanism and ask when it appears or breaks.'],
-  ['A scaling ladder', 'Three or four points along one axis: does the effect hold, grow, or vanish?'],
-  ['Honest limits', 'Every write-up ends with what would still need testing at scale.'],
-  ['Runs in your browser', 'Trained in Python, exported, and run live on this page. No server, no waiting.'],
-];
 
 export interface Essay {
   title: string;

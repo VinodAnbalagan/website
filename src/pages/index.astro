@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, links, banner, themes, news, unlearn, trust, paperLab, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
+import { site, links, banner, themes, news, unlearn, trust, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
 
 const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
@@ -17,23 +17,16 @@ const contact = [
 
 const work = [
   {
-    title: project.name,
-    sub: project.paperTitle,
-    status: 'In progress · preprint planned for December 2026',
-    href: project.anchor,
-    thumb: 'notch',
-    tags: [{ label: 'Abstract', href: project.anchor }, { label: 'Lab', href: '/lab' }],
-  },
-  {
-    title: trust.title,
-    sub: 'When do world-model dreams break? Over 1,200 dreams, a world model\'s own uncertainty signals proved good alarms, not forecasts: they rank risky tasks well but give no warning before the median break.',
-    status: `${trust.context} · ${trust.date}`,
-    href: trust.app,
-    thumb: trust.thumb,
+    title: 'CulturalRiddles',
+    sub: 'A Multicultural Benchmark of Riddles. Co-first author and cross-team lead, with the Cohere Labs Open Science Community.',
+    status: 'arXiv preprint (Oct 2026) · MRL 2026 at EMNLP · under review at TACL',
+    href: arxiv.url || '/research#culturalriddles',
+    thumb: COHERE_IMG,
     tags: [
-      { label: 'Interactive explainer', href: trust.app },
-      { label: 'Code', href: trust.code },
-      { label: 'Details', href: '/research#trust-horizon' },
+      { label: 'Paper', href: arxiv.url },
+      { label: 'Blog', href: riddles.blog },
+      { label: 'Dashboard', href: riddles.dashboard },
+      { label: 'Dataset', href: riddles.dataset },
     ],
   },
   {
@@ -51,17 +44,24 @@ const work = [
     ],
   },
   {
-    title: 'CulturalRiddles',
-    sub: 'A Multicultural Benchmark of Riddles. Co-first author and cross-team lead, with the Cohere Labs Open Science Community.',
-    status: 'arXiv preprint (Oct 2026) · MRL 2026 · under review at TACL',
-    href: arxiv.url || '/research#culturalriddles',
-    thumb: COHERE_IMG,
+    title: trust.title,
+    sub: 'When do world-model dreams break? Over 1,200 dreams, a world model\'s own uncertainty signals proved good alarms, not forecasts: they rank risky tasks well but give no warning before the median break.',
+    status: `${trust.context} · ${trust.date}`,
+    href: trust.app,
+    thumb: trust.thumb,
     tags: [
-      { label: 'Paper', href: arxiv.url },
-      { label: 'Blog', href: riddles.blog },
-      { label: 'Dashboard', href: riddles.dashboard },
-      { label: 'Dataset', href: riddles.dataset },
+      { label: 'Interactive explainer', href: trust.app },
+      { label: 'Code', href: trust.code },
+      { label: 'Details', href: '/research#trust-horizon' },
     ],
+  },
+  {
+    title: project.name,
+    sub: "What does a change of plan measure? A world-model planner's changes of plan detect real events, but mostly track the planner's own noise and uncertainty.",
+    status: 'Case study · independent research · Nov 2026',
+    href: project.page,
+    thumb: project.thumb,
+    tags: [{ label: 'Write-up', href: project.page }, { label: 'Code and data', href: project.code }, { label: 'Details', href: project.anchor }],
   },
 ];
 ---
@@ -83,10 +83,9 @@ const work = [
   <section class="narrow about">
     {site.about.map((p) => <p>{p}</p>)}
     <p class="now">
-      Right now I am building <a href={project.anchor}>{project.name}</a>: {project.question.toLowerCase()}{' '}
-      It compares the signals that could decide what a world-model planner writes into a small, fixed memory,
-      including a new one: whether an observation changed the plan. Reliability and planning speed are measured
-      together, on tasks that cannot be solved from the current camera frame.
+      Most recently I finished <a href={project.page} target="_blank" rel="noopener">{project.name}</a>, a case study
+      showing that a world-model planner's changes of plan track its own uncertainty as much as the world.
+      Next, I am building a small world model from scratch.
     </p>
   </section>
 
@@ -118,9 +117,7 @@ const work = [
       {work.map((w) => (
         <li>
           <a class="thumb" href={w.href} target={ext(w.href)} rel="noopener" aria-hidden="true" tabindex="-1">
-            {w.thumb === 'notch'
-              ? <svg viewBox="0 0 120 75" class="ks"><rect x="14" y="40" width="16" height="16" rx="2"/><rect x="52" y="40" width="16" height="16" rx="2"/><rect x="90" y="40" width="16" height="16" rx="2" class="ghost"/><circle cx="60" cy="22" r="6" class="agent"/><path d="M8 66 H112" class="line"/></svg>
-              : <img src={w.thumb} alt="" loading="lazy" />}
+            <img src={w.thumb} alt="" loading="lazy" />
           </a>
           <div>
             <h3><a href={w.href} target={ext(w.href)} rel="noopener">{w.title}</a></h3>
@@ -131,7 +128,7 @@ const work = [
         </li>
       ))}
     </ul>
-    <p class="more"><a href="/research">All research →</a> <a href="/lab">The Lab: {paperLab.length} steps toward {project.name} →</a></p>
+    <p class="more"><a href="/research">All research →</a></p>
   </section>
 
   <section class="narrow block-s">

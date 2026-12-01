@@ -1,21 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import { links, arxiv, riddles, project, paperLab, unlearn, trust } from '../data/site';
+import { links, arxiv, riddles, project, unlearn, trust } from '../data/site';
 
 const ways = [
   ['Controlled tasks', 'Environments with ground-truth state, built so the question has a checkable answer.'],
-  ['Equal terms', 'One model, one budget, matched baselines and ablations, several seeds.'],
-  ['Speed counts', 'Planning time per decision is reported next to success, not after it.'],
+  ['Reproduce first', 'Match the published number before building anything on top of it.'],
+  ['Controls', 'Random baselines, matched comparisons and controls that separate one source of an effect from another.'],
   ['Stated first', 'Hypotheses written down before results, and negative results reported.'],
 ];
 ---
-<Base title="Research" description="Notch, a study of what a world-model planner should write into a small memory; Trust Horizon, on when world-model dreams break; an audit of unlearning in English and Tamil; and CulturalRiddles, a multicultural riddles benchmark.">
+<Base title="Research" description="CulturalRiddles, a multicultural riddles benchmark; an audit of unlearning in English and Tamil; Trust Horizon, on when world-model dreams break; and Notch, a case study on what a planner's changes of plan measure.">
   <header class="page-head narrow">
     <p class="eyebrow">Research</p>
     <h1>How do agents learn a model of the world, and act with it?</h1>
     <p class="lede">
-      I work on world models and robot learning. Current projects ask what a planner should remember
-      (Notch) and when a world model's imagined futures can be trusted (Trust Horizon).
+      I work on world models and robot learning. Recent projects ask when a world model's imagined futures
+      can be trusted (Trust Horizon) and what a planner's changes of plan really measure (Notch).
     </p>
   </header>
 
@@ -26,66 +26,69 @@ const ways = [
     </ul>
   </section>
 
-  <article id="notch" class="narrow paper reveal">
-    <span id="keepsake" aria-hidden="true"></span>
+  <article id="culturalriddles" class="narrow paper reveal">
     <div class="tags">
-      <span class="pill live">In progress</span>
-      <span class="pill">World models · robot learning</span>
+      <span class="pill live">MRL 2026</span>
+      <span class="pill">Co-first author</span>
+      <span class="pill">Multilingual evaluation</span>
     </div>
-    <h2>{project.name}</h2>
-    <p class="subtitle">{project.question}</p>
-    <p class="venue mono">Working title: {project.paperTitle} · preprint planned for December 2026</p>
+    <h2>CulturalRiddles</h2>
+    <p class="subtitle">A multicultural benchmark of riddles across 51 languages.</p>
 
-    <h4 class="mono">Abstract</h4>
-    <p>
-      A robot that acts only on its current camera frame fails as soon as the frame stops showing what it
-      needs: an object that is now hidden, a cue that has disappeared. Memory fixes that, at a price, and
-      inside a sampling-based planner the price is multiplied, because the world model reads its memory at
-      every step of every imagined rollout.
+    <p class="venue mono">
+      {arxiv.url ? <a href={arxiv.url} target="_blank" rel="noopener">arXiv{arxiv.id ? `:${arxiv.id}` : ' preprint'} ↗</a> : 'arXiv preprint (Oct 2026)'}
+      · MRL 2026 at EMNLP, Budapest · under review at TACL
     </p>
-    <p>
-      {project.name} studies the choice a small memory forces: what gets written. On one trained world model
-      with one fixed memory budget, it compares five write rules: time, chance, the model's own surprise,
-      whether an observation changed the plan, and the two combined. Plan change is something only a planner
-      can measure about itself. A moving distractor is surprising but leaves the plan untouched; an object
-      that is not where it should be changes it. Reliability and planning time are reported together, on
-      tasks that cannot be solved from the current frame.
-    </p>
-    <p class="prior">
-      Prior work gates memory on surprise, learns when to write end to end, or adds always-on memory slots,
-      usually around a policy and rarely with timing. {project.name} compares write signals on equal terms
-      inside a planner and checks that what the memory keeps actually guides the plan.
-    </p>
-    <p class="meta">JEPA world model · latent planning · write rules for a fixed memory · simulation first, then a robot arm</p>
-  </article>
-
-  <article id="trust-horizon" class="narrow paper reveal">
-    <div class="tags">
-      <span class="pill live">{trust.date}</span>
-      <span class="pill">World models · uncertainty</span>
-      <span class="pill">Pre-registered</span>
-    </div>
-    <h2>{trust.title}</h2>
-    <p class="subtitle">{trust.question}</p>
-    <p class="venue mono">{trust.context}</p>
 
     <p>
-      A world model imagines the future one frame at a time, and sooner or later the dream goes wrong.
-      Hansen and Wang (2026) showed that a world model's own uncertainty signals flag which tasks hallucinate.
-      Trust Horizon asks the probability question: at any moment of a dream, what is the chance it is about to
-      break, and how long can it be trusted?
+      Riddles are a setting where surface fluency and real understanding come apart sharply. A model
+      can produce perfect Tamil and still miss what a Tamil riddle is actually about. CulturalRiddles
+      collects 6,191 riddles written by 167 native speakers from 62 communities in 51 languages, and
+      evaluates 28 model configurations on 170,520 answers, scored by native speakers and an LLM jury.
     </p>
     <ul class="role">
-      <li>The signals are good alarms, not forecasts. They rank risky tasks well (rank correlation 0.84, reproducing the paper), and within a task pick out the broken dream of a pair 72% of the time.</li>
-      <li>A break usually comes with no warning: zero steps before the median break.</li>
-      <li>On the 10 tasks the model never trained on, opened once from a sealed test set, 86% of dreams break and the forecast does no better than a coin flip.</li>
+      <li>Co-first author and cross-team lead, with the Cohere Labs Open Science Community; coordinated the data, benchmarking, human-evaluation and analysis teams</li>
+      <li>Built the first validation pipeline, then a self-serve contribution pipeline: fork-based submissions checked on every pull request, with privacy checks and a community registry, so the benchmark keeps growing without the core team</li>
+      <li>Ran the open calls that grew the benchmark in v2 and v3, working with 167 riddle writers and over 100 annotators</li>
+      <li>Published the full release on Hugging Face, including every scored model answer and 74,383 anonymous native-speaker labels, and managed contributor consent, credits and post-release corrections</li>
+      <li>Found scoring-definition and coverage issues that were inflating results, added automated reconciliation against the paper, and ran an annotation audit that led to re-validating one community</li>
+      <li>Set an early, conservative accuracy baseline with heuristic answer matching, and helped refine the error categories annotators used</li>
     </ul>
-    <p class="meta">1,200 dreams from a 350M-parameter world model · MMBench2 data (CC BY 4.0) · guesses written down before seeing data</p>
+
     <p class="links">
-      <a class="chip" href={trust.app} target="_blank" rel="noopener">Interactive explainer ↗</a>
-      <a class="chip" href={trust.code} target="_blank" rel="noopener">Code ↗</a>
+      <a class="chip" href={arxiv.url} target="_blank" rel="noopener">Paper ↗</a>
+      <a class="chip" href={riddles.blog} target="_blank" rel="noopener">Research blog ↗</a>
+      <a class="chip" href={riddles.dashboard} target="_blank" rel="noopener">Dashboard ↗</a>
+      <a class="chip" href={riddles.dataset} target="_blank" rel="noopener">Dataset ↗</a>
+      <a class="chip" href={riddles.quiz} target="_blank" rel="noopener">Take the quiz ↗</a>
     </p>
+
+    <div class="piece">
+      <p class="eyebrow">I built · results dashboard</p>
+      <h3>The CulturalRiddles dashboard</h3>
+      <p>
+        A public dashboard on Hugging Face Spaces for exploring the benchmark by model, culture, region,
+        difficulty and error type, with more than 3,000 automated checks on every build tying each figure
+        to the paper.
+      </p>
+      <div class="embed">
+        <iframe src={riddles.dashboardEmbed} title="CulturalRiddles results dashboard" loading="lazy"></iframe>
+      </div>
+      <a class="btn" href={riddles.dashboard} target="_blank" rel="noopener">Open the dashboard <span class="arrow">↗</span></a>
+    </div>
+
+    <div class="piece">
+      <p class="eyebrow">I co-wrote · Cohere Labs research blog</p>
+      <h3><a href={riddles.blog} target="_blank" rel="noopener">Where models fall short</a></h3>
+      <p>
+        The public write-up of the paper: why a 79% overall score hides communities where no model
+        passes 22%, why translation only closes part of the gap, and why models reach for the familiar
+        answer. Co-written with Tianyi Hu, Madeline Smith and Julia Kreutzer.
+      </p>
+      <a class="btn" href={riddles.blog} target="_blank" rel="noopener">Read the blog <span class="arrow">↗</span></a>
+    </div>
   </article>
+
 
   <article id="unlearning" class="narrow paper reveal">
     <div class="tags">
@@ -117,71 +120,70 @@ const ways = [
     </p>
   </article>
 
-  <article id="culturalriddles" class="narrow paper reveal">
+  <article id="trust-horizon" class="narrow paper reveal">
     <div class="tags">
-      <span class="pill live">MRL 2026</span>
-      <span class="pill">Co-first author</span>
-      <span class="pill">Multilingual evaluation</span>
+      <span class="pill live">{trust.date}</span>
+      <span class="pill">World models · uncertainty</span>
+      <span class="pill">Pre-registered</span>
     </div>
-    <h2>CulturalRiddles</h2>
-    <p class="subtitle">A multicultural benchmark of riddles across 51 languages.</p>
-
-    <p class="venue mono">
-      {arxiv.url ? <a href={arxiv.url} target="_blank" rel="noopener">arXiv{arxiv.id ? `:${arxiv.id}` : ' preprint'} ↗</a> : 'arXiv preprint (Oct 2026)'}
-      · To be presented at MRL 2026, Budapest · under review at TACL
-    </p>
+    <h2>{trust.title}</h2>
+    <p class="subtitle">{trust.question}</p>
+    <p class="venue mono">{trust.context}</p>
 
     <p>
-      Riddles are a setting where surface fluency and real understanding come apart sharply. A model
-      can produce perfect Tamil and still miss what a Tamil riddle is actually about. CulturalRiddles
-      collects around 6,100 riddles written by native speakers from 62 language communities, and
-      evaluates how well language models solve them in the cultural context they come from.
+      A world model imagines the future one frame at a time, and sooner or later the dream goes wrong.
+      Hansen and Wang (2026) showed that a world model's own uncertainty signals flag which tasks hallucinate.
+      Trust Horizon asks the probability question: at any moment of a dream, what is the chance it is about to
+      break, and how long can it be trusted?
     </p>
     <ul class="role">
-      <li>Co-first author and cross-team lead, with the Cohere Labs Open Science Community</li>
-      <li>Led data creation, validation, evaluation and analysis</li>
-      <li>Coordinated 200+ contributors across writing, validation and evaluation, including 165 riddle writers</li>
-      <li>A living dataset: new communities keep joining</li>
-      <li>Designed the canonical schema, the benchmarking pipeline and the dataset release</li>
+      <li>The signals are good alarms, not forecasts. They rank risky tasks well (rank correlation 0.84, reproducing the paper), and within a task pick out the broken dream of a pair 72% of the time.</li>
+      <li>A break usually comes with no warning: zero steps before the median break.</li>
+      <li>On the 10 tasks the model never trained on, opened once from a sealed test set, 86% of dreams break and the forecast does no better than a coin flip.</li>
     </ul>
-
+    <p class="meta">1,200 dreams from a 350M-parameter world model · MMBench2 data (CC BY 4.0) · guesses written down before seeing data</p>
     <p class="links">
-      <a class="chip" href={arxiv.url} target="_blank" rel="noopener">Paper ↗</a>
-      <a class="chip" href={riddles.blog} target="_blank" rel="noopener">Research blog ↗</a>
-      <a class="chip" href={riddles.dashboard} target="_blank" rel="noopener">Dashboard ↗</a>
-      <a class="chip" href={riddles.dataset} target="_blank" rel="noopener">Dataset ↗</a>
-      <a class="chip" href={riddles.quiz} target="_blank" rel="noopener">Take the quiz ↗</a>
+      <a class="chip" href={trust.app} target="_blank" rel="noopener">Interactive explainer ↗</a>
+      <a class="chip" href={trust.code} target="_blank" rel="noopener">Code ↗</a>
     </p>
+  </article>
 
-    <div class="piece">
-      <p class="eyebrow">I built · results dashboard</p>
-      <h3>The CulturalRiddles dashboard</h3>
-      <p>
-        A public dashboard on Hugging Face Spaces for exploring the benchmark by model, culture, region,
-        difficulty and error type. Every figure is reconciled to the human-evaluation source data.
-      </p>
-      <div class="embed">
-        <iframe src={riddles.dashboardEmbed} title="CulturalRiddles results dashboard" loading="lazy"></iframe>
-      </div>
-      <a class="btn" href={riddles.dashboard} target="_blank" rel="noopener">Open the dashboard <span class="arrow">↗</span></a>
-    </div>
 
-    <div class="piece">
-      <p class="eyebrow">I co-wrote · Cohere Labs research blog</p>
-      <h3><a href={riddles.blog} target="_blank" rel="noopener">Where models fall short</a></h3>
-      <p>
-        The public write-up of the paper: why a 79% overall score hides communities where no model
-        passes 22%, why translation only closes part of the gap, and why models reach for the familiar
-        answer. Co-written with Tianyi Hu, Madeline Smith and Julia Kreutzer.
-      </p>
-      <a class="btn" href={riddles.blog} target="_blank" rel="noopener">Read the blog <span class="arrow">↗</span></a>
+
+  <article id="notch" class="narrow paper reveal">
+    <span id="keepsake" aria-hidden="true"></span>
+    <div class="tags">
+      <span class="pill live">Case study</span>
+      <span class="pill">World models · planning</span>
     </div>
+    <h2>{project.name}</h2>
+    <p class="subtitle">{project.question}</p>
+    <p class="venue mono">Independent research · Nov 2026 · <a href={project.page} target="_blank" rel="noopener">write-up ↗</a></p>
+
+    <p>
+      A robot with a small memory has to choose what to store. Instead of storing what surprises it, could it
+      store the moments that change its plan? Before building any memory, I tested whether a world-model
+      planner's changes of plan actually respond to events in the world.
+    </p>
+    <ul class="role">
+      <li>Reproduced LeWorldModel on Two-Room (86% success, against about 87% in the paper and 84% in an independent reproduction), and found that its released checkpoints break with newer <code>transformers</code> versions</li>
+      <li>Designed randomised controls: teleports in half of 100 episodes, no event in the rest, and re-planning from identical states with other seeds to isolate solver noise</li>
+      <li>Plan change detects a teleport (AUROC 0.93), but when nothing happens it is still large: solver randomness in action space, and the planner revising its own view in cost space</li>
+      <li>Traced the noise to a planning cost that judges only where a plan ends, so many different plans are equally good</li>
+    </ul>
+    <p class="prior">
+      As a memory signal, plan change would fire on the planner's own uncertainty as readily as on the world.
+      One environment, one checkpoint: reported as a careful case study, with code, logs and one-command analysis public.
+    </p>
+    <p class="links">
+      <a class="chip" href={project.page} target="_blank" rel="noopener">Write-up ↗</a>
+      <a class="chip" href={project.code} target="_blank" rel="noopener">Code and data ↗</a>
+    </p>
   </article>
 
   <section class="narrow reveal next">
     <p>
-      The <a href="/lab">Lab</a> is where {project.name} gets built, one step at a time: {paperLab.length} experiments
-      toward the paper, and more after it. Follow along on <a href={links.substack} target="_blank" rel="noopener">The Meta Gradient</a>.
+      Notes, derivations and experiments as they happen: <a href={links.substack} target="_blank" rel="noopener">The Meta Gradient</a>.
     </p>
   </section>
 </Base>
