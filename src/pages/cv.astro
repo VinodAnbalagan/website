@@ -65,7 +65,7 @@ const experience = [
 const projects = [
   {
     title: 'Trust Horizon: When Do World-Model Dreams Break?',
-    org: "Final project, Stanford's probability for AI course",
+    org: "Final project, Stanford's Probability for AI course (certificate of completion)",
     date: 'Nov 2026',
     points: [
       'Turned a world model\'s own uncertainty signals into a probability forecast of when an imagined rollout breaks from reality, over 1,200 dreams from a 350M-parameter world model on MMBench2 (Hansen and Wang, 2026).',
@@ -75,6 +75,7 @@ const projects = [
     links: [
       { label: 'Interactive explainer', href: trust.app },
       { label: 'Code', href: trust.code },
+      { label: 'Certificate', href: trust.cert },
     ] as Link[],
   },
   {
@@ -109,6 +110,20 @@ const projects = [
       { label: 'Dataset v2', href: HF + 'datasets/vinod-anbalagan/adaption-charts-p2-gold' },
       { label: 'Gridline model', href: HF + 'vinod-anbalagan/gridline' },
       { label: 'Prism model', href: HF + 'vinod-anbalagan/prism' },
+    ] as Link[],
+  },
+  {
+    title: 'Teaching a Pipeline to Hear Silent Films: Multimodal Experiments in Pixeltable',
+    org: 'Independent project',
+    date: 'Dec 2026',
+    points: [
+      'Built a silent-film Foley pipeline for clips from The General and Blender\'s open movie Spring; moving from captions to a vision-language model to a hand-written action log as an oracle showed sound retrieval works once the action is described correctly, so perception is the bottleneck.',
+      'Measured vision-language hallucination on a street clip with CHAIR-i against YOLOX detections: the model mostly omitted objects rather than inventing them.',
+      'Made a searchable, five-language subtitled lecture with Whisper, a sentence-embedding index and Helsinki-NLP translation models.',
+    ],
+    links: [
+      { label: 'Code', href: 'https://github.com/VinodAnbalagan/pixeltable-multimodal-lab' },
+      { label: 'Write-up', href: SUB + 'teaching-a-pipeline-to-hear-silent' },
     ] as Link[],
   },
   {
@@ -159,11 +174,13 @@ const education = [
 ];
 
 const certs = [
+  'Stanford Probability for AI, Certificate of Completion (2026)',
+  'University of Alberta Reinforcement Learning Specialization (2026)',
   'Cohere Labs ML Summer School (2026)',
-  'NVIDIA AI Infrastructure and Operations Fundamentals (2025)',
-  'Stanford Online Machine Learning Specialization (2025)',
   'Microsoft Azure AI-900 (2025)',
   'OpenEDG Python Professional Certificate (2025)',
+  'Stanford Online Machine Learning Specialization (2024)',
+  'NVIDIA AI Infrastructure and Operations Fundamentals (2024)',
 ];
 
 const contact = [
