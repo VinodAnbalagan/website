@@ -52,6 +52,7 @@ const work = [
     tags: [
       { label: 'Interactive explainer', href: trust.app },
       { label: 'Code', href: trust.code },
+      { label: 'Certificate', href: trust.cert },
       { label: 'Details', href: '/research#trust-horizon' },
     ],
   },
@@ -83,9 +84,7 @@ const work = [
   <section class="narrow about">
     {site.about.map((p) => <p>{p}</p>)}
     <p class="now">
-      Most recently I finished <a href={project.page} target="_blank" rel="noopener">{project.name}</a>, a case study
-      showing that a world-model planner's changes of plan track its own uncertainty as much as the world.
-      Next, I am building a small world model from scratch.
+      Right now I am building a small world model from scratch, while going deep on reinforcement learning and robotics.
     </p>
   </section>
 

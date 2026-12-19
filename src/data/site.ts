@@ -34,6 +34,8 @@ export const themes = [
 
 // Short, dated items for the home page. Newest first.
 export const news = [
+  { date: 'Dec 2026', text: 'New essay: Teaching a Pipeline to Hear Silent Films. Three multimodal experiments in Pixeltable: silent-film Foley, a hallucination checker, and a lecture in five languages.', href: 'https://vinodanbalagan.substack.com/p/teaching-a-pipeline-to-hear-silent' },
+  { date: 'Nov 2026', text: 'Completed Stanford\'s Probability for AI course, built on CS109, with Trust Horizon as my final project.', href: 'https://pai.stanford.edu/pai1/certificate/idvoct' },
   { date: 'Nov 2026', text: 'Notch, a case study: a world-model planner\'s changes of plan detect real events, but mostly track its own noise and uncertainty. Write-up, code and data are public.', href: 'https://vinodanbalagan.github.io/notch/' },
   { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
   { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
@@ -62,8 +64,9 @@ export const riddles = {
 export const trust = {
   title: 'Trust Horizon',
   question: 'When do world-model dreams break?',
-  context: "Final project, Stanford's probability for AI course",
+  context: "Final project, Stanford's Probability for AI course",
   date: 'Nov 2026',
+  cert: 'https://pai.stanford.edu/pai1/certificate/idvoct',
   app: 'https://vinodanbalagan.github.io/trust-horizon/',
   code: 'https://github.com/VinodAnbalagan/trust-horizon',
   thumb: '/img/trust-horizon.svg',
@@ -117,6 +120,7 @@ const sub = (file: string) =>
 export const COHERE_IMG = 'https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cf26294b858a2a8755d915258c671d8cbf2316b2-1920x1080.svg';
 
 export const writing: Essay[] = [
+  { title: 'Teaching a Pipeline to Hear Silent Films', dek: 'Silent-film Foley, a hallucination checker and a lecture in five languages, built with Pixeltable. Sound retrieval worked once the action was described correctly: perception was the bottleneck.', date: '2026-12-19', href: S + 'teaching-a-pipeline-to-hear-silent', img: sub('bb22427b-d35e-4051-b6d3-b62db3afe2cc_720x588.gif'), group: 'Data & evaluation' },
   { title: 'Where Does Forgotten Knowledge Go?', dek: 'I made a model forget. Facts unlearned in English were still answered in Tamil, and the unlearned model left a trace a never-learned model does not.', date: '2026-11-14', href: S + 'where-does-forgotten-knowledge-go', img: sub('981e9280-6c4f-4280-a288-28dcec9009a2_830x842.gif'), group: 'Interpretability & safety' },
   { title: 'CulturalRiddles: Where Models Fall Short', dek: 'Original riddles from 62 cultures, and what 28 language models get wrong about them: regional gaps, made-up answers, and a pull toward the familiar.', date: '2026-10-22', href: 'https://cohere.com/research/papers/culturalriddles-2026-10-22', img: COHERE_IMG, group: 'Research blogs', byline: 'Cohere Labs research blog · co-written with Tianyi Hu, Madeline Smith and Julia Kreutzer' },
   { title: 'The Architecture of Dreams, Part 3: Does Looking Right Mean Understanding?', dek: 'Genie, V-JEPA 2, and Physics-IQ.', date: '2026-10-11', href: S + 'the-architecture-of-dreams-part-3', img: sub('13854aba-95da-4ca6-a8c5-4c9fda244321_855x570.gif'), group: 'Learning & world models' },
