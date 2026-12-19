@@ -12,7 +12,7 @@ export const site = {
   // Put your headshot at public/me.jpg (square works best). Until then a placeholder is shown.
   photo: '/me.jpg',
   about: [
-    "I work on world models and robot learning: how an agent learns a model of the world, and how it uses that model to plan and act. Right now I'm building a small world model from scratch and training manipulation policies for a robotic hand. Longer term, I want to bring world models to ecology, helping us understand and protect living systems.",
+    "I work on world models and robot learning: how an agent learns a model of the world, and how it uses that model to plan and act. Right now I'm building a small world model from scratch and training manipulation policies for a robotic hand. Longer term, I want to bring world models to ecology, to help understand and conserve living systems.",
   ],
   openTo:
     'Open to research engineer, research assistant, and research internship opportunities, as well as funded MS/PhD positions, in world models, embodied AI and robot learning, representation learning, multimodal AI, and scientific ML.',
