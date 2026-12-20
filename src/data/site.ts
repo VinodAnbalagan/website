@@ -34,7 +34,7 @@ export const themes = [
 // Short, dated items for the home page. Newest first.
 export const news = [
   { date: 'Dec 2026', text: 'New essay: Teaching a Pipeline to Hear Silent Films. Three multimodal experiments in Pixeltable: silent-film Foley, a hallucination checker, and a lecture in five languages.', href: 'https://vinodanbalagan.substack.com/p/teaching-a-pipeline-to-hear-silent' },
-  { date: 'Nov 2026', text: 'Completed Stanford\'s Probability for AI course, built on CS109, with Trust Horizon as my final project.', href: 'https://pai.stanford.edu/pai1/certificate/idvoct' },
+  { date: 'Nov 2026', text: 'Completed Stanford\'s Probability for AI course, built on CS109, with Trust Horizon as my final project.', href: 'https://pai.stanford.edu/pai1/portfolio/G3ekgNMuJEcKuLX3mMLa9ghipnv1' },
   { date: 'Nov 2026', text: 'Notch, a case study: a world-model planner\'s changes of plan detect real events, but mostly track its own noise and uncertainty. Write-up, code and data are public.', href: 'https://vinodanbalagan.github.io/notch/' },
   { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
   { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
@@ -66,6 +66,7 @@ export const trust = {
   context: "Final project, Stanford's Probability for AI course",
   date: 'Nov 2026',
   cert: 'https://pai.stanford.edu/pai1/certificate/idvoct',
+  portfolio: 'https://pai.stanford.edu/pai1/portfolio/G3ekgNMuJEcKuLX3mMLa9ghipnv1',
   app: 'https://vinodanbalagan.github.io/trust-horizon/',
   code: 'https://github.com/VinodAnbalagan/trust-horizon',
   thumb: '/img/trust-horizon.svg',
