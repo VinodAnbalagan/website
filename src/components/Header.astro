@@ -1,6 +1,8 @@
 ---
 const nav = [
   { href: '/research', label: 'Research' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/cv', label: 'Resume' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
@@ -45,12 +47,12 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: 'Inter', system-ui, sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: -0.01em; }
   .brand .enso { fill: var(--ink); }
-  nav { display: flex; align-items: center; gap: .15rem; font-family: 'Inter', system-ui, sans-serif; font-size: .9rem; }
+  nav { display: flex; align-items: center; gap: .15rem; font-family: 'Inter', system-ui, sans-serif; font-size: .95rem; }
   nav a { text-decoration: none; padding: .45em .75em; border-radius: 8px; color: var(--ink-soft); }
   nav a:hover { color: var(--ink); background: var(--accent-soft); }
   nav a.active { color: var(--ink); }
   nav a.active::after { content: ''; display: block; height: 2px; margin-top: 2px; background: var(--accent); border-radius: 2px; }
-  .theme { margin-left: .5rem; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--rule); background: var(--bg-raised); color: var(--ink-soft); cursor: pointer; }
+  .theme { margin-left: .5rem; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; border: 1px solid var(--rule); background: none; color: var(--ink-soft); cursor: pointer; }
   .theme:hover { color: var(--accent); border-color: var(--accent); }
   :global([data-theme='dark']) .sun { display: none; }
   :global([data-theme='light']) .moon { display: none; }

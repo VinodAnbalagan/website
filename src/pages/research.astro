@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Riddles from '../components/figures/Riddles.astro';
+import Unlearning from '../components/figures/Unlearning.astro';
+import Trust from '../components/figures/Trust.astro';
+import Notch from '../components/figures/Notch.astro';
 import { links, arxiv, riddles, project, unlearn, trust } from '../data/site';
 
 const ways = [
@@ -20,14 +24,14 @@ const ways = [
     </p>
   </header>
 
-  <section class="narrow program reveal">
+  <section class="narrow program">
     <p class="eyebrow">How I work</p>
     <ul class="ways">
       {ways.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
     </ul>
   </section>
 
-  <article id="culturalriddles" class="narrow paper reveal">
+  <article id="culturalriddles" class="narrow paper">
     <div class="tags">
       <span class="pill live">MRL 2026</span>
       <span class="pill">Co-first author</span>
@@ -37,7 +41,7 @@ const ways = [
     <p class="subtitle">A multicultural benchmark of riddles across 51 languages.</p>
 
     <p class="venue mono">
-      {arxiv.url ? <a href={arxiv.url} target="_blank" rel="noopener">arXiv{arxiv.id ? `:${arxiv.id}` : ' preprint'} ↗</a> : 'arXiv preprint (Oct 2026)'}
+      {arxiv.url ? <a href={arxiv.url} target="_blank" rel="noopener">arXiv{arxiv.id ? `:${arxiv.id}` : ' preprint'}</a> : 'arXiv preprint (Oct 2026)'}
       · MRL 2026 at EMNLP, Budapest · under review at TACL
     </p>
 
@@ -47,6 +51,7 @@ const ways = [
       collects 6,191 riddles written by 167 native speakers from 62 communities in 51 languages, and
       evaluates 28 model configurations on 170,520 answers, scored by native speakers and an LLM jury.
     </p>
+    <div class="pic"><Riddles /></div>
     <ul class="role">
       <li>Co-first author and cross-team lead, with the Cohere Labs Open Science Community; coordinated the data, benchmarking, human-evaluation and analysis teams</li>
       <li>Built the first validation pipeline, then a self-serve contribution pipeline: fork-based submissions checked on every pull request, with privacy checks and a community registry, so the benchmark keeps growing without the core team</li>
@@ -57,11 +62,11 @@ const ways = [
     </ul>
 
     <p class="links">
-      <a class="chip" href={arxiv.url} target="_blank" rel="noopener">Paper ↗</a>
-      <a class="chip" href={riddles.blog} target="_blank" rel="noopener">Research blog ↗</a>
-      <a class="chip" href={riddles.dashboard} target="_blank" rel="noopener">Dashboard ↗</a>
-      <a class="chip" href={riddles.dataset} target="_blank" rel="noopener">Dataset ↗</a>
-      <a class="chip" href={riddles.quiz} target="_blank" rel="noopener">Take the quiz ↗</a>
+      <a class="chip" href={arxiv.url} target="_blank" rel="noopener">Paper</a>
+      <a class="chip" href={riddles.blog} target="_blank" rel="noopener">Research blog</a>
+      <a class="chip" href={riddles.dashboard} target="_blank" rel="noopener">Dashboard</a>
+      <a class="chip" href={riddles.dataset} target="_blank" rel="noopener">Dataset</a>
+      <a class="chip" href={riddles.quiz} target="_blank" rel="noopener">Take the quiz</a>
     </p>
 
     <div class="piece">
@@ -75,7 +80,7 @@ const ways = [
       <div class="embed">
         <iframe src={riddles.dashboardEmbed} title="CulturalRiddles results dashboard" loading="lazy"></iframe>
       </div>
-      <a class="btn" href={riddles.dashboard} target="_blank" rel="noopener">Open the dashboard <span class="arrow">↗</span></a>
+      <a class="btn" href={riddles.dashboard} target="_blank" rel="noopener">Open the dashboard </a>
     </div>
 
     <div class="piece">
@@ -86,12 +91,12 @@ const ways = [
         passes 22%, why translation only closes part of the gap, and why models reach for the familiar
         answer. Co-written with Tianyi Hu, Madeline Smith and Julia Kreutzer.
       </p>
-      <a class="btn" href={riddles.blog} target="_blank" rel="noopener">Read the blog <span class="arrow">↗</span></a>
+      <a class="btn" href={riddles.blog} target="_blank" rel="noopener">Read the blog </a>
     </div>
   </article>
 
 
-  <article id="unlearning" class="narrow paper reveal">
+  <article id="unlearning" class="narrow paper">
     <div class="tags">
       <span class="pill live">Nov 2026</span>
       <span class="pill">Unlearning · interpretability</span>
@@ -107,21 +112,22 @@ const ways = [
       SafeTune NPO unlearning then removed them in English. The question was whether unlearning removes
       knowledge or only hides it.
     </p>
+    <div class="pic"><Unlearning /></div>
     <ul class="role">
       <li>All 34 facts silenced in English were still answered in Tamil.</li>
       <li>Unlearned models suppress answers below the never-learned baseline (Jacobian-lens top-10 access 0 to 21%, against 83 to 93%): a detectable trace that unlearning happened.</li>
       <li>Every run was pre-registered; the automatic judge was validated against 2,022 blind human labels (κ 0.96).</li>
     </ul>
     <p class="links">
-      <a class="chip" href={unlearn.space} target="_blank" rel="noopener">Interactive Space ↗</a>
-      <a class="chip" href={unlearn.article} target="_blank" rel="noopener">Article ↗</a>
-      <a class="chip" href={unlearn.code} target="_blank" rel="noopener">Code ↗</a>
-      <a class="chip" href={unlearn.models} target="_blank" rel="noopener">Models ↗</a>
-      <a class="chip" href={unlearn.data} target="_blank" rel="noopener">Data and every run log ↗</a>
+      <a class="chip" href={unlearn.space} target="_blank" rel="noopener">Interactive Space</a>
+      <a class="chip" href={unlearn.article} target="_blank" rel="noopener">Article</a>
+      <a class="chip" href={unlearn.code} target="_blank" rel="noopener">Code</a>
+      <a class="chip" href={unlearn.models} target="_blank" rel="noopener">Models</a>
+      <a class="chip" href={unlearn.data} target="_blank" rel="noopener">Data and every run log</a>
     </p>
   </article>
 
-  <article id="trust-horizon" class="narrow paper reveal">
+  <article id="trust-horizon" class="narrow paper">
     <div class="tags">
       <span class="pill live">{trust.date}</span>
       <span class="pill">World models · uncertainty</span>
@@ -137,6 +143,7 @@ const ways = [
       Trust Horizon asks the probability question: at any moment of a dream, what is the chance it is about to
       break, and how long can it be trusted?
     </p>
+    <div class="pic"><Trust /></div>
     <ul class="role">
       <li>The signals are good alarms, not forecasts. They rank risky tasks well (rank correlation 0.84, reproducing the paper), and within a task pick out the broken dream of a pair 72% of the time.</li>
       <li>A break usually comes with no warning: zero steps before the median break.</li>
@@ -144,16 +151,16 @@ const ways = [
     </ul>
     <p class="meta">1,200 dreams from a 350M-parameter world model · MMBench2 data (CC BY 4.0) · guesses written down before seeing data</p>
     <p class="links">
-      <a class="chip" href={trust.app} target="_blank" rel="noopener">Interactive explainer ↗</a>
-      <a class="chip" href={trust.code} target="_blank" rel="noopener">Code ↗</a>
-      <a class="chip" href={trust.portfolio} target="_blank" rel="noopener">Course portfolio ↗</a>
-      <a class="chip" href={trust.cert} target="_blank" rel="noopener">Course certificate ↗</a>
+      <a class="chip" href={trust.app} target="_blank" rel="noopener">Interactive explainer</a>
+      <a class="chip" href={trust.code} target="_blank" rel="noopener">Code</a>
+      <a class="chip" href={trust.portfolio} target="_blank" rel="noopener">Course portfolio</a>
+      <a class="chip" href={trust.cert} target="_blank" rel="noopener">Course certificate</a>
     </p>
   </article>
 
 
 
-  <article id="notch" class="narrow paper reveal">
+  <article id="notch" class="narrow paper">
     <span id="keepsake" aria-hidden="true"></span>
     <div class="tags">
       <span class="pill live">Case study</span>
@@ -161,13 +168,14 @@ const ways = [
     </div>
     <h2>{project.name}</h2>
     <p class="subtitle">{project.question}</p>
-    <p class="venue mono">Independent research · Nov 2026 · <a href={project.page} target="_blank" rel="noopener">write-up ↗</a></p>
+    <p class="venue mono">Independent research · Nov 2026 · <a href={project.page} target="_blank" rel="noopener">write-up</a></p>
 
     <p>
       A robot with a small memory has to choose what to store. Instead of storing what surprises it, could it
       store the moments that change its plan? Before building any memory, I tested whether a world-model
       planner's changes of plan actually respond to events in the world.
     </p>
+    <div class="pic"><Notch /></div>
     <ul class="role">
       <li>Reproduced LeWorldModel on Two-Room (86% success, against about 87% in the paper and 84% in an independent reproduction), and found that its released checkpoints break with newer <code>transformers</code> versions</li>
       <li>Designed randomised controls: teleports in half of 100 episodes, no event in the rest, and re-planning from identical states with other seeds to isolate solver noise</li>
@@ -179,8 +187,8 @@ const ways = [
       One environment, one checkpoint: reported as a careful case study, with code, logs and one-command analysis public.
     </p>
     <p class="links">
-      <a class="chip" href={project.page} target="_blank" rel="noopener">Write-up ↗</a>
-      <a class="chip" href={project.code} target="_blank" rel="noopener">Code and data ↗</a>
+      <a class="chip" href={project.page} target="_blank" rel="noopener">Write-up</a>
+      <a class="chip" href={project.code} target="_blank" rel="noopener">Code and data</a>
     </p>
   </article>
 
@@ -206,14 +214,13 @@ const ways = [
   .subtitle { font-style: italic; color: var(--ink-soft); font-size: 1.3rem; margin: .3rem 0 1.8rem; }
   h4.mono { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; margin: 0 0 .8rem; }
   .venue { font-size: .8rem; color: var(--accent); border-left: 2px solid var(--accent); padding: .2rem 0 .2rem .8rem; margin-bottom: 1.5rem; }
+  .pic { margin: 2.2rem 0 2.4rem; }
   .role { padding-left: 1.1rem; color: var(--ink-soft); }
   .role li { margin-bottom: .3rem; }
   .role li::marker { color: var(--accent); }
   .prior { color: var(--ink-soft); font-size: 1.02rem; border-left: 2px solid var(--rule); padding-left: .9rem; }
   .venue a { color: inherit; }
   .links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; }
-  .chip { font-family: 'Inter', system-ui, sans-serif; font-size: .8rem; text-decoration: none; padding: .3em .8em; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
   .piece { margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px dashed var(--rule); }
   .piece h3 { font-size: 1.5rem; margin: 0 0 .6rem; }
   .piece h3 a { text-decoration: none; }

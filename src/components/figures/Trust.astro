@@ -1,0 +1,39 @@
+---
+// Survival curves from trust-horizon/site/src/data/site.json: share of dreams still sound after each imagined step.
+import S from '../../data/trust-survival.json';
+const W = 560, H = 250, x = (i: number) => (i / 96) * W, y = (v: number) => 8 + (1 - v) * (H - 34);
+const path = (s: number[]) => `M0 ${y(1)}` + s.map((v, i) => `L${x(i + 1).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+---
+<figure class="fig" data-trust data-s={JSON.stringify(S)}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Share of dreams still matching reality, by imagined step, for tasks the model trained on and tasks it never saw">
+    <line x1="0" x2={W} y1={y(0)} y2={y(0)} class="base" />
+    <path d={path(S.seen)} class="a" /><path d={path(S.unseen)} class="b" />
+    <text x={W} y={y(S.seen[95]) - 12} text-anchor="end">Tasks it trained on</text><text x={W} y={y(S.unseen[95]) - 12} text-anchor="end" class="red">Tasks it never saw</text>
+    <line class="cur" y1="8" y2={y(0)} /><circle class="ca" r="6" /><circle class="cb" r="6" />
+  </svg>
+  <label><span>Imagined step <b data-k>10</b></span><input type="range" min="1" max="96" value="10" /></label>
+  <figcaption aria-live="polite"><b data-a></b> of dreams still match reality on tasks it trained on, and <b class="red" data-b></b> on tasks it never saw.</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-trust]').forEach((f) => {
+    const S = JSON.parse(f.dataset.s!), r = f.querySelector('input')!, q = (s: string) => f.querySelector<SVGElement>(s)!;
+    const go = () => {
+      const i = +r.value, X = String((i / 96) * 560), y = (v: number) => String(8 + (1 - v) * 216), a = S.seen[i - 1], b = S.unseen[i - 1];
+      q('.cur').setAttribute('x1', X); q('.cur').setAttribute('x2', X);
+      q('.ca').setAttribute('cx', X); q('.ca').setAttribute('cy', y(a)); q('.cb').setAttribute('cx', X); q('.cb').setAttribute('cy', y(b));
+      f.querySelector('[data-k]')!.textContent = String(i); f.querySelector('[data-a]')!.textContent = `${Math.round(a * 100)}%`; f.querySelector('[data-b]')!.textContent = `${Math.round(b * 100)}%`;
+    };
+    r.addEventListener('input', go); go();
+    const svg = f.querySelector('svg')!, move = (e: PointerEvent) => { const b = svg.getBoundingClientRect(); r.value = String(Math.round(((e.clientX - b.left) / b.width) * 96)); go(); };
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  });
+</script>
+<style>
+  svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; cursor: ew-resize; }
+  path { fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; } .a { stroke: var(--ink); } .b { stroke: var(--accent); }
+  .base { stroke: var(--rule); stroke-width: 1.5; } .cur { stroke: var(--ink-faint); stroke-dasharray: 2 4; }
+  .ca { fill: var(--ink); } .cb { fill: var(--accent); } circle { stroke: var(--bg); stroke-width: 2.5; }
+  text { font: 500 16px 'Inter', system-ui, sans-serif; fill: var(--ink); } text.red { fill: var(--accent); }
+  label { display: grid; gap: .3rem; font: 400 .95rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); margin-bottom: .6rem; }
+  input { width: 100%; accent-color: var(--ink); height: 32px; margin: 0; }
+</style>

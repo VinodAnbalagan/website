@@ -9,11 +9,11 @@ const groups = ['Research blogs', 'Interpretability & safety', 'Learning & world
     <p class="eyebrow">Writing · The Meta Gradient and elsewhere</p>
     <h1>Working it out in public.</h1>
     <p class="lede">Essays on world models, learning and data. Each one pairs the derivation and the code with the picture that made it click for me.</p>
-    <a class="btn" href={links.substack} target="_blank" rel="noopener">Subscribe on Substack <span class="arrow">→</span></a>
+    <a class="btn" href={links.substack} target="_blank" rel="noopener">Subscribe on Substack</a>
   </header>
 
   {groups.map((g) => (
-    <section class="narrow group reveal">
+    <section class="narrow group">
       <p class="eyebrow">{g}</p>
       <ol>
         {writing.filter((e) => e.group === g).sort((a, b) => b.date.localeCompare(a.date)).map((e) => (

@@ -1,217 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, links, arxiv, riddles, unlearn, trust } from '../data/site';
+import CareerChart from '../components/CareerChart.astro';
+import SkillsChart from '../components/SkillsChart.astro';
+import Drops from '../components/Drops.astro';
+import { site } from '../data/site';
+import { summary, interests, publications, experience, projects, essays, toolbox, education, certs, contact } from '../data/cv';
 
-// Content mirrors Resume_Vinod_Anbalagan (Oct 2026). Phone number intentionally left off the web version.
-const HF = 'https://huggingface.co/';
-const SUB = links.substack + '/p/';
-
-type Link = { label: string; href: string };
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
-
-const interests = ['World models for embodied agents', 'Model-based RL and robot learning', 'World-model architectures and learning algorithms', 'Representation learning and probing'];
-
-const publications = [
-  {
-    title: 'A Multicultural Benchmark of Riddles',
-    authors: 'V. Anbalagan et al.',
-    venue: `${arxiv.id ? `arXiv:${arxiv.id}, 2026` : 'arXiv preprint, 2026'} · MRL 2026 (Workshop on Multilingual Representation Learning) at EMNLP, Budapest · under review at TACL`,
-    links: [...(arxiv.url ? [{ label: arxiv.id ? `arXiv:${arxiv.id}` : 'arXiv', href: arxiv.url }] : []), { label: 'Research blog (co-author)', href: riddles.blog }, { label: 'Dashboard', href: riddles.dashboard }, { label: 'Dataset', href: riddles.dataset }] as Link[],
-  },
-];
-
-const experience = [
-  {
-    role: 'Co-First Author & Cross-Team Lead',
-    org: 'Cohere Labs Open Science Community · Remote',
-    date: 'Apr 2026 to present',
-    points: [
-      'Led data, release and analysis infrastructure for CulturalRiddles: 6,191 riddles written by 167 native speakers from 62 communities in 51 languages, with 28 model configurations evaluated on 170,520 answers; coordinated over 100 annotators and the data, benchmarking, human-evaluation and analysis teams.',
-      'Found scoring-definition and coverage issues that were inflating reported results, added automated reconciliation against the paper, and ran an annotation audit that led to re-validating one community whose scores were unreliable.',
-      'Built the self-serve contribution pipeline (fork-based submissions validated on every pull request with GitHub Actions, privacy checks, a community registry) and ran the open calls that grew the benchmark in v2 and v3.',
-      'Published the full release on Hugging Face (riddles, every scored model answer, 74,383 anonymous native-speaker labels) and a public results dashboard with more than 3,000 automated checks on every build.',
-    ],
-  },
-  {
-    role: 'Independent Researcher, World Models & Robot Learning',
-    org: 'The Meta Gradient · Toronto',
-    date: 'Oct 2025 to present',
-    points: [
-      'Notch, a case study: reproduced LeWorldModel (86% vs about 87% reported) and tested whether a world-model planner\'s changes of plan can mark what a robot should remember. Randomised teleport controls and seed probes showed plan change detects real events (AUROC 0.93) but mostly tracks the planner\'s own noise and uncertainty; traced to an endpoint-only planning cost.',
-      'Studying imitation learning and VLAs in MuJoCo and LeRobot.',
-      'Publish The Meta Gradient, technical essays with derivations, code, and interactive demos; a VAE explainer post reached 34,000+ LinkedIn impressions.',
-    ],
-  },
-  {
-    role: 'Machine Learning Engineer Intern',
-    org: 'M2M Tech · Vancouver (Remote)',
-    date: 'Feb 2025 to Oct 2025',
-    points: [
-      'Built end-to-end Python ML pipelines covering data cleaning, feature engineering, XGBoost training, hyperparameter tuning, and probability calibration.',
-      'Evaluated models through structured experiments and deployed real-time inference with Docker, FastAPI, and Hugging Face Spaces.',
-    ],
-  },
-  {
-    role: 'Buyer / Procurement Analyst',
-    org: 'Whole Foods Market · Toronto',
-    date: 'Nov 2021 to Apr 2023',
-    points: [
-      'Forecast demand and managed inventory for a perishable category against a $50K monthly budget, where forecast errors carried direct operational cost.',
-      'Analyzed sales, waste, inventory, and vendor performance to balance availability against demand and reduce shrink.',
-    ],
-  },
-];
-
-const projects = [
-  {
-    title: 'Probability for AI: Course Portfolio',
-    org: "Stanford, based on CS109 (certificate of completion)",
-    date: 'Oct to Nov 2026',
-    points: [
-      'Portfolio of course work on the probability modern AI is built on: conditional probability, independence, random variables, maximum likelihood and gradient ascent, logistic regression, neural networks and probabilistic evaluation.',
-      'Final project, Trust Horizon (below), verified by course staff.',
-    ],
-    links: [
-      { label: 'Portfolio', href: trust.portfolio },
-      { label: 'Certificate', href: trust.cert },
-    ] as Link[],
-  },
-  {
-    title: 'Trust Horizon: When Do World-Model Dreams Break?',
-    org: "Final project, Stanford's Probability for AI course (certificate of completion)",
-    date: 'Nov 2026',
-    points: [
-      'Turned a world model\'s own uncertainty signals into a probability forecast of when an imagined rollout breaks from reality, over 1,200 dreams from a 350M-parameter world model on MMBench2 (Hansen and Wang, 2026).',
-      'Reproduced the paper\'s task ranking (rank correlation 0.84) and showed the signals separate broken from sound dreams 72% of the time, but give zero steps of warning before the median break; on 10 sealed unseen tasks, 86% of dreams broke and the forecast was no better than chance.',
-      'Pre-registered predictions and measurement decisions before each phase; published an interactive explainer with real and dreamed frames, calibration and survival curves.',
-    ],
-    links: [
-      { label: 'Interactive explainer', href: trust.app },
-      { label: 'Code', href: trust.code },
-      { label: 'Course portfolio', href: trust.portfolio },
-      { label: 'Certificate', href: trust.cert },
-    ] as Link[],
-  },
-  {
-    title: 'Where Does Forgotten Knowledge Go? Auditing Unlearning in English and Tamil',
-    org: 'Lexsi Labs AI Safety & Alignment Hackathon (with Cohere Labs, Hugging Face)',
-    date: 'Nov 2026',
-    points: [
-      'Built a controlled bilingual testbed (96 invented people, a never-learned twin model) to test whether unlearning removes knowledge or only hides it; chained CircuitKIT circuit discovery with SafeTune NPO unlearning on Tiny Aya Global.',
-      'Found that 34/34 facts silenced in English were still answered in Tamil, and that unlearned models suppress answers below a never-learned baseline (Jacobian-lens top-10 access 0 to 21% vs 83 to 93%), a detectable trace of unlearning.',
-      'Pre-registered every run; validated the automatic judge against 2,022 blind human labels (κ 0.96); published models, data, all run logs and an interactive explainer.',
-    ],
-    links: [
-      { label: 'Space', href: unlearn.space },
-      { label: 'Code', href: unlearn.code },
-      { label: 'Article', href: unlearn.article },
-      { label: 'Models', href: unlearn.models },
-      { label: 'Data and logs', href: unlearn.data },
-    ] as Link[],
-  },
-  {
-    title: 'Gridline & Prism: Vision-Language Fine-Tuning for Chart QA',
-    org: 'Adaption Labs AutoScientist Challenge · 2nd Place',
-    date: '2026',
-    points: [
-      'Built two correct-by-construction chart-QA datasets (one visual style, then ten) with a hand-authored hardset from real StatCan, BLS, ECB, and WHO charts and eight perceptual-difficulty mechanics (truncated and log axes, unlabeled values, near-ties, dual axes).',
-      'Fine-tuned LoRA adapters on Gemma-3-27B and Qwen3.5-9B vision-language models across 15 training runs; Gridline won 62% of pairwise comparisons against its base model.',
-      'Showed the challenge’s win-rate metric partly rewards easier test sets: with the base model fixed, win rate fell from 62% to 24% as perceptual difficulty and visual variety increased.',
-      'Diagnosed a reproducible failure where maximal data-enhancement settings made fine-tuned models worse than their base (31–35% win rate): even with explicit guard instructions, 31.6% of the platform’s rewritten answers diverged from source, including 41 changed numbers.',
-    ],
-    links: [
-      { label: 'Dataset v1', href: HF + 'datasets/vinod-anbalagan/gridline-chartqa' },
-      { label: 'Dataset v2', href: HF + 'datasets/vinod-anbalagan/adaption-charts-p2-gold' },
-      { label: 'Gridline model', href: HF + 'vinod-anbalagan/gridline' },
-      { label: 'Prism model', href: HF + 'vinod-anbalagan/prism' },
-    ] as Link[],
-  },
-  {
-    title: 'Teaching a Pipeline to Hear Silent Films: Multimodal Experiments in Pixeltable',
-    org: 'Independent project',
-    date: 'Dec 2026',
-    points: [
-      'Built a silent-film Foley pipeline for clips from The General and Blender\'s open movie Spring; moving from captions to a vision-language model to a hand-written action log as an oracle showed sound retrieval works once the action is described correctly, so perception is the bottleneck.',
-      'Measured vision-language hallucination on a street clip with CHAIR-i against YOLOX detections: the model mostly omitted objects rather than inventing them.',
-      'Made a searchable, five-language subtitled lecture with Whisper, a sentence-embedding index and Helsinki-NLP translation models.',
-    ],
-    links: [
-      { label: 'Code', href: 'https://github.com/VinodAnbalagan/pixeltable-multimodal-lab' },
-      { label: 'Write-up', href: SUB + 'teaching-a-pipeline-to-hear-silent' },
-    ] as Link[],
-  },
-  {
-    title: 'DocuNative: Offline Cross-Lingual Document QA',
-    org: 'Cohere Expedition Hackathon',
-    date: 'Mar 2026',
-    points: [
-      'Privacy-first document QA for newcomers: ask about a foreign-language document in your own language and get answers with source quotes and a hallucination trust score, with nothing leaving the device.',
-      'Pipeline lead on a 7-person team: RAG with BGE-M3, ChromaDB, Tiny Aya via llama.cpp, and mDeBERTa NLI verification; 9,000+ evaluations across Chinese, Hindi, and Polish showed cross-lingual embedding quality, not LLM capability, was the main bottleneck.',
-    ],
-    links: [
-      { label: 'Project', href: 'https://github.com/docunative-AI/docunative' },
-      { label: 'Write-up', href: SUB + 'on-building-offline-ai-for-people' },
-    ] as Link[],
-  },
-  {
-    title: 'Agricultural Advisory Datasets',
-    org: 'Adaption Labs Uncharted Data Challenge · Grade A (9.4/10)',
-    date: '2026',
-    points: [
-      '187 curated Tamil Q&A records (48 crops, 20 categories) from Kisan Call Centre logs, TNAU, and ICAR sources over 10 iterative submissions, with honorary recognition from Sara Hooker; extended to 718 records in 11 Indian languages using a layered regex and local LLM-as-judge filter.',
-    ],
-    links: [
-      { label: 'Tamil', href: HF + 'datasets/vinod-anbalagan/tamil-agri-advisory-qa' },
-      { label: '11-language', href: HF + 'datasets/vinod-anbalagan/indian-agri-advice-multilingual' },
-    ] as Link[],
-  },
-];
-
-const essays = [
-  { t: 'The Architecture of Dreams', d: 'How neural networks learned to imagine', h: SUB + 'the-architecture-of-dreams-how-neural' },
-  { t: 'Freezing the Noise', d: 'How one line of algebra made sampling differentiable', h: SUB + 'freezing-the-noise' },
-  { t: 'Finding the Manifold', d: 'Where neural networks land, with a live demo', h: SUB + 'finding-the-manifold-where-neural' },
-];
-
-const skills = [
-  ['ML / Deep Learning', 'PyTorch · JAX · Hugging Face Transformers · LoRA/PEFT · VLM fine-tuning · scikit-learn · XGBoost'],
-  ['Research & Evaluation', 'Experiment design · benchmark construction · LLM/VLM evaluation · LLM-as-judge · error analysis · data validation'],
-  ['Retrieval & NLP', 'RAG · embeddings · ChromaDB · multilingual NLP'],
-  ['ML Engineering', 'Docker · FastAPI · GitHub Actions · MLflow · Weights & Biases · AWS · Git · Hugging Face Hub and Spaces · Gradio · llama.cpp'],
-  ['Programming & Viz', 'Python · SQL · Bash · Matplotlib · Plotly'],
-];
-
-const education = [
-  { d: 'Machine Learning Foundations', s: 'University of Toronto', y: 'Mar 2025 to Jul 2025' },
-  { d: 'MASc, Electronic & Computer Science Engineering', s: 'University of Windsor', y: '2010 to 2012', n: 'Thesis: An Exploration of the Feasibility of FPGA Implementation of Face Recognition using Eigenfaces' },
-  { d: 'BE, Electronics & Communication Engineering', s: 'Anna University', y: '2004 to 2008' },
-];
-
-const certs = [
-  'Stanford Probability for AI, Certificate of Completion (2026)',
-  'University of Alberta Reinforcement Learning Specialization (2026)',
-  'Cohere Labs ML Summer School (2026)',
-  'Microsoft Azure AI-900 (2025)',
-  'OpenEDG Python Professional Certificate (2025)',
-  'Stanford Online Machine Learning Specialization (2024)',
-  'NVIDIA AI Infrastructure and Operations Fundamentals (2024)',
-];
-
-const contact = [
-  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { label: 'LinkedIn', value: 'in/vinod-anbalagan', href: links.linkedin },
-  { label: 'GitHub', value: 'VinodAnbalagan', href: links.github },
-  { label: 'Hugging Face', value: 'vinod-anbalagan', href: links.huggingface },
-  { label: 'Substack', value: 'The Meta Gradient', href: links.substack },
+const drops = [
+  { n: 62, label: 'communities' },
+  { n: 167, label: 'riddle writers, all native speakers' },
+  { n: 6191, label: 'riddles in 51 languages' },
+  { n: 74383, label: 'labels by native speakers' },
+  { n: 170520, label: 'model answers scored' },
 ];
 ---
 <Base title="CV" description="Curriculum vitae of Vinod Anbalagan, machine learning engineer and research engineer working on world models and representation learning.">
-  <div class="wrap cv">
+  <div class="no-print">
+    <header class="wrap intro">
+      <h1>From circuits, to demand forecasts, to world models</h1>
+      <div>
+        <p>My resume, drawn from its own data. Follow the brush from left to right, and select anything to read about it.</p>
+        <p class="acts"><button class="btn primary" type="button" onclick="window.print()">Save as PDF</button><a class="btn" href="#plain">Read the plain CV</a></p>
+      </div>
+    </header>
+    <section class="wrap viz"><CareerChart /></section>
+
+    <section class="wrap viz">
+      <div class="say"><h2>Every skill, with its evidence</h2>
+      <p>No self-ratings. Each mark is a piece of work that used the skill, oldest on the left. Pick a skill to find it in the chart above, or a mark to open that work.</p></div>
+      <SkillsChart />
+    </section>
+
+    <section class="wrap viz">
+      <div class="say"><h2>The benchmark I co-led, to scale</h2>
+      <p>CulturalRiddles, with the Cohere Labs Open Science Community. The area of each drop is the count.</p></div>
+      <Drops drops={drops} />
+    </section>
+  </div>
+
+  <div class="wrap cv" id="plain">
     <aside class="side">
       <div class="sticky">
-        <p class="eyebrow">Curriculum vitae</p>
-        <h1>Vinod<br />Anbalagan</h1>
-        <p class="headline">Machine Learning Engineer · Research Engineer</p>
+        <h2 class="nm">Vinod<br />Anbalagan</h2>
+        <p class="headline">Machine learning engineer and research engineer</p>
         <p class="meta">Toronto, Canada</p>
 
         <ul class="contact">
@@ -220,12 +52,12 @@ const contact = [
           ))}
         </ul>
 
-        <button class="btn no-print" type="button" onclick="window.print()">Save as PDF <span class="arrow">↓</span></button>
+        <button class="btn no-print" type="button" onclick="window.print()">Save as PDF</button>
 
         <div class="skills">
-          <p class="eyebrow">Skills</p>
+          <h3 class="sec">Tools and methods</h3>
           <dl>
-            {skills.map(([k, v]) => (<><dt class="mono">{k}</dt><dd>{v}</dd></>))}
+            {toolbox.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
           </dl>
         </div>
       </div>
@@ -233,16 +65,8 @@ const contact = [
 
     <div class="main">
       <section>
-        <p class="summary">
-          Machine learning engineer and independent researcher working on one question: when a model succeeds,
-          has it learned the structure of the problem, or cues that happen to correlate with it? I build the
-          datasets and probes that answer it, and am now taking it into world models and model-based learning
-          for embodied agents.
-        </p>
-        <p class="dim">
-          Co-first author and cross-team lead on a 51-language benchmark with the Cohere Labs Open Science
-          Community; 2nd place in the Adaption Labs AutoScientist Challenge.
-        </p>
+        <p class="summary">{summary[0]}</p>
+        <p class="dim">{summary[1]}</p>
       </section>
 
       <section>
@@ -257,7 +81,7 @@ const contact = [
             <h3>{p.title}</h3>
             <p class="org">{p.authors}</p>
             <p class="venue">{p.venue}</p>
-            <p class="links">{p.links.map((l) => (<a class="chip" href={l.href} target={ext(l.href)} rel="noopener">{l.label} ↗</a>))}</p>
+            <p class="links">{p.links.map((l) => (<a class="chip" href={l.href} target={ext(l.href)} rel="noopener">{l.label}</a>))}</p>
           </div>
         ))}
       </section>
@@ -267,7 +91,7 @@ const contact = [
         {experience.map((e) => (
           <div class="entry">
             <div class="head">
-              <h3>{e.role}</h3>
+              <h3>{e.title}</h3>
               <span class="meta">{e.date}</span>
             </div>
             <p class="org">{e.org}</p>
@@ -288,7 +112,7 @@ const contact = [
             <p class="org">{w.org}</p>
             <ul>{w.points.map((p) => <li>{p}</li>)}</ul>
             <p class="links">
-              {w.links.map((l) => (<a class="chip" href={l.href} target={ext(l.href)} rel="noopener">{l.label} ↗</a>))}
+              {w.links?.map((l) => (<a class="chip" href={l.href} target={ext(l.href)} rel="noopener">{l.label}</a>))}
             </p>
           </div>
         ))}
@@ -305,9 +129,9 @@ const contact = [
         <h2 class="sec">Education</h2>
         {education.map((e) => (
           <div class="entry tight">
-            <div class="head"><h3>{e.d}</h3><span class="meta">{e.y}</span></div>
-            <p class="org">{e.s}</p>
-            {e.n && <p class="dim">{e.n}</p>}
+            <div class="head"><h3>{e.title}</h3><span class="meta">{e.date}</span></div>
+            <p class="org">{e.org}</p>
+            {e.points.map((p) => <p class="dim">{p}</p>)}
           </div>
         ))}
         <h2 class="sec">Certifications</h2>
@@ -318,9 +142,17 @@ const contact = [
 </Base>
 
 <style>
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.4rem 4rem; align-items: end; padding: clamp(2.6rem, 6vw, 5rem) 0 clamp(1.6rem, 3vw, 2.6rem); }
+  .intro h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; font-weight: 400; letter-spacing: -.03em; text-wrap: balance; }
+  .intro p { color: var(--ink-soft); } .intro .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+  .viz { margin-bottom: clamp(4rem, 9vw, 7.5rem); }
+  .say { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: .8rem 4rem; align-items: end; margin-bottom: 1.8rem; }
+  .say h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); } .say p { color: var(--ink-soft); margin: 0; font-size: 1.06rem; }
+  @media (max-width: 860px) { .intro, .say { grid-template-columns: 1fr; } }
+  .cv { border-top: 1px solid var(--rule); scroll-margin-top: 64px; }
+  .nm { font-size: clamp(2.2rem, 4vw, 2.9rem); line-height: 1.05; margin-bottom: .9rem; }
   .cv { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(3rem, 7vw, 5rem) 0 2rem; }
   .sticky { position: sticky; top: 90px; }
-  .side h1 { font-size: clamp(2.2rem, 4vw, 2.9rem); margin-bottom: .9rem; }
   .headline { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.45; margin-bottom: .3rem; }
   .contact { list-style: none; padding: 0; margin: 1.6rem 0; border-top: 1px solid var(--rule); }
   .contact li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid var(--rule); font-family: 'Inter', system-ui, sans-serif; font-size: .88rem; }
@@ -328,28 +160,25 @@ const contact = [
   .contact a:hover { color: var(--accent); }
   .skills { margin-top: 2rem; }
   dl { margin: 0; }
-  dt { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-top: .8rem; }
+  dt { font: 500 .9rem/1.4 'Inter', system-ui, sans-serif; margin-top: .9rem; }
   dd { margin: .15rem 0 0; font-family: 'Inter', system-ui, sans-serif; font-size: .85rem; color: var(--ink-soft); line-height: 1.5; }
 
   .main section { margin-bottom: 2.6rem; }
   .summary { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.55; }
-  .sec { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); margin: 0 0 1.3rem; }
+  .sec { font-size: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); margin: 0 0 1.1rem; }
   .entry { margin-bottom: 1.6rem; }
   .entry.tight { margin-bottom: 1rem; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   .entry h3 { font-size: 1.22rem; }
-  .org { font-family: 'Inter', system-ui, sans-serif; font-size: .88rem; color: var(--accent); margin: .2rem 0 .5rem; }
+  .org { font-family: 'Inter', system-ui, sans-serif; font-size: .88rem; color: var(--ink-soft); margin: .2rem 0 .5rem; }
   .entry p, .entry li { color: var(--ink-soft); font-size: 1.02rem; }
   .entry ul { padding-left: 1.1rem; margin: 0 0 .5rem; }
   .interests { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
   .interests li { font-size: 1.05rem; }
-  .interests li::before { content: '○ '; color: var(--accent); }
-  .venue { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem !important; color: var(--ink-faint) !important; margin: 0 0 .6rem; }
+  .entry .venue { font: 400 .88rem/1.5 'Inter', system-ui, sans-serif; margin: 0 0 .6rem; }
   .entry li { margin-bottom: .3rem; }
   .entry li::marker { color: var(--ink-faint); }
   .links { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .chip { font-family: 'Inter', system-ui, sans-serif; font-size: .78rem; text-decoration: none; padding: .25em .7em; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
   .more, .dim { color: var(--ink-soft); font-size: .98rem; }
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: .35rem 0; }
@@ -361,9 +190,8 @@ const contact = [
     .sticky { position: static; }
   }
   @media print {
-    .cv { grid-template-columns: 210px 1fr; gap: 1.5rem; padding: 0; }
+    .cv { grid-template-columns: 200px 1fr; gap: 1.5rem; padding: 0; border: 0; }
     .sticky { position: static; }
-    .chip { border: 0; padding: 0; }
-    .entry { break-inside: avoid; }
+      .entry { break-inside: avoid; }
   }
 </style>

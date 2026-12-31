@@ -5,9 +5,9 @@
   --bg: #ffffff;
   --bg-raised: #ffffff;
   --bg-soft: #f6f6f4;
-  --ink: #16161a;
+  --ink: #14161f;
   --ink-soft: #4a4a50;
-  --ink-faint: #8b8b92;
+  --ink-faint: #6d6f7a;
   --rule: #e9e9ec;
   --accent: #a8321c;        /* seal vermilion */
   --accent-soft: #a8321c12;
@@ -26,7 +26,7 @@
   --bg-soft: #1c1c20;
   --ink: #ececee;
   --ink-soft: #b4b4bb;
-  --ink-faint: #7c7c84;
+  --ink-faint: #92929b;
   --rule: #2a2a2f;
   --accent: #e07a5f;
   --accent-soft: #e07a5f1c;
@@ -63,27 +63,25 @@ a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickn
 a:hover { color: var(--accent); }
 
 h1, h2, h3 { font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
-h1 { font-size: clamp(2.4rem, 5.5vw, 3.9rem); }
+h1 { font-size: clamp(2.4rem, 5.5vw, 3.9rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.04; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 h3 { font-size: 1.35rem; }
 p { margin: 0 0 1em; }
 
 .sans { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-.mono, .eyebrow, .pill, .meta {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-feature-settings: 'zero' 0;
-}
+.mono, .pill, .meta { font-family: 'Inter', system-ui, sans-serif; }
+code { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: .86em; }
 
 .eyebrow {
-  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  font: 400 .95rem/1.4 'Inter', system-ui, sans-serif;
   color: var(--ink-faint); margin: 0 0 .9rem;
 }
 .eyebrow .dot { color: var(--accent); }
 
-.meta { font-size: .78rem; color: var(--ink-faint); }
+.meta { font-size: .88rem; color: var(--ink-faint); }
 
-.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
-.narrow { width: min(760px, 100% - 3rem); margin-inline: auto; }
+.wrap { width: min(1320px, 100% - clamp(2.5rem, 9vw, 9rem)); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 2.5rem); margin-inline: auto; }
 
 main { min-height: 70vh; }
 
@@ -95,7 +93,7 @@ section.block:first-of-type { border-top: 0; }
 /* ---------- Pills & buttons ---------- */
 .pill {
   display: inline-flex; align-items: center; gap: .4em;
-  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  font-size: .84rem;
   padding: .28em .7em; border-radius: 999px;
   border: 1px solid var(--rule); color: var(--ink-soft); white-space: nowrap;
 }
@@ -105,11 +103,11 @@ section.block:first-of-type { border-top: 0; }
 .btn {
   display: inline-flex; align-items: center; gap: .5em;
   font-family: 'Inter', system-ui, sans-serif; font-size: .92rem; font-weight: 500;
-  padding: .7em 1.15em; border-radius: 10px; text-decoration: none;
+  padding: .7em 1.15em; min-height: 44px; border-radius: 6px; cursor: pointer; text-decoration: none;
   border: 1px solid var(--rule); background: var(--bg-raised); color: var(--ink);
-  transition: border-color .2s, transform .2s, color .2s;
+  transition: border-color .2s, color .2s, background-color .2s;
 }
-.btn:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-1px); }
+.btn:hover { border-color: var(--accent); color: var(--ink); }
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.primary:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 .btn .arrow { transition: transform .2s; }
@@ -130,15 +128,24 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); color: 
 .page-head { padding: clamp(3.5rem, 8vw, 6rem) 0 2.5rem; }
 .page-head h1 { margin-bottom: 1rem; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .pill.live::before { animation: none; }
+  @view-transition { navigation: none; }
 }
+
+/* ---------- Links as chips, and figures ---------- */
+.chip { display: inline-flex; align-items: center; min-height: 36px; font: 400 .88rem/1.2 'Inter', system-ui, sans-serif; text-decoration: none; padding: .3em .9em; border: 1px solid var(--rule); border-radius: 6px; color: var(--ink-soft); }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.fig { margin: 0; }
+.fig figcaption { font: 400 1rem/1.5 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
+.fig b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; } .fig .red { color: var(--accent); }
+.fig .ask button { font: 500 .92rem/1 'Inter', system-ui, sans-serif; min-height: 44px; padding: 0 1.1rem; border-radius: 6px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.fig .ask button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Pages dissolve into each other like wet ink */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 /* ---------- Print (used by the CV page) ---------- */
 @media print {
@@ -146,6 +153,9 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); color: 
     --bg: #fff; --bg-raised: #fff; --ink: #111; --ink-soft: #333; --ink-faint: #666; --rule: #ddd; --accent: #111;
   }
   header.site, footer.site, .no-print { display: none !important; }
-  body { font-size: 10.5pt; }
+  html { font-size: 11px; }
+  body { font-size: 1.05rem; line-height: 1.45; }
+  .wrap { width: 100%; }
+  .chip { min-height: 0; }
   a { text-decoration: none; }
 }

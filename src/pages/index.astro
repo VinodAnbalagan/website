@@ -1,219 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, links, banner, themes, news, unlearn, trust, project, arxiv, riddles, writing, fmtDate, COHERE_IMG } from '../data/site';
+import Riddles from '../components/figures/Riddles.astro';
+import Unlearning from '../components/figures/Unlearning.astro';
+import Trust from '../components/figures/Trust.astro';
+import Notch from '../components/figures/Notch.astro';
+import { site, links, news, work, writing, fmtDate } from '../data/site';
 
+const figures: Record<string, any> = { riddles: Riddles, unlearning: Unlearning, trust: Trust, notch: Notch };
 const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
-
 const contact = [
   { label: 'Email', href: `mailto:${site.email}` },
-  { label: 'CV', href: '/cv' },
-  { label: 'Writing', href: '/writing' },
   { label: 'GitHub', href: links.github },
   { label: 'LinkedIn', href: links.linkedin },
   { label: 'Hugging Face', href: links.huggingface },
   { label: 'The Meta Gradient', href: links.substack },
 ];
-
-const work = [
-  {
-    title: 'CulturalRiddles',
-    sub: 'A Multicultural Benchmark of Riddles. Co-first author and cross-team lead, with the Cohere Labs Open Science Community.',
-    status: 'arXiv preprint (Oct 2026) · MRL 2026 at EMNLP · under review at TACL',
-    href: arxiv.url || '/research#culturalriddles',
-    thumb: COHERE_IMG,
-    tags: [
-      { label: 'Paper', href: arxiv.url },
-      { label: 'Blog', href: riddles.blog },
-      { label: 'Dashboard', href: riddles.dashboard },
-      { label: 'Dataset', href: riddles.dataset },
-    ],
-  },
-  {
-    title: unlearn.title,
-    sub: 'Auditing unlearning in English and Tamil: did the model really forget, or just learn to hide the answer? Facts silenced in English were still answered in Tamil, 34 of 34.',
-    status: 'Lexsi Labs AI Safety & Alignment Hackathon · Nov 2026',
-    href: '/research#unlearning',
-    thumb: unlearn.thumb,
-    tags: [
-      { label: 'Interactive Space', href: unlearn.space },
-      { label: 'Article', href: unlearn.article },
-      { label: 'Code', href: unlearn.code },
-      { label: 'Models', href: unlearn.models },
-      { label: 'Data and logs', href: unlearn.data },
-    ],
-  },
-  {
-    title: trust.title,
-    sub: 'When do world-model dreams break? Over 1,200 dreams, a world model\'s own uncertainty signals proved good alarms, not forecasts: they rank risky tasks well but give no warning before the median break.',
-    status: `${trust.context} · ${trust.date}`,
-    href: trust.app,
-    thumb: trust.thumb,
-    tags: [
-      { label: 'Interactive explainer', href: trust.app },
-      { label: 'Code', href: trust.code },
-      { label: 'Course portfolio', href: trust.portfolio },
-      { label: 'Certificate', href: trust.cert },
-      { label: 'Details', href: '/research#trust-horizon' },
-    ],
-  },
-  {
-    title: project.name,
-    sub: "What does a change of plan measure? A world-model planner's changes of plan detect real events, but mostly track the planner's own noise and uncertainty.",
-    status: 'Case study · independent research · Nov 2026',
-    href: project.page,
-    thumb: project.thumb,
-    tags: [{ label: 'Write-up', href: project.page }, { label: 'Code and data', href: project.code }, { label: 'Details', href: project.anchor }],
-  },
-];
 ---
 <Base>
-  <div class="banner" style={`background-image: url('${banner.src}')`} role="img" aria-label="A raked circle in a Japanese zen garden">
-    <a class="credit" href={banner.page} target="_blank" rel="noopener">Photo: {banner.credit} / Pexels</a>
-  </div>
-  <section class="intro narrow">
-    <img class="photo" src={site.photo} alt="Portrait of Vinod Anbalagan" width="200" height="200" />
-    <div class="who">
-      <h1>Vinod Anbalagan</h1>
-      <p class="role">ML engineer and independent researcher · world models and robot learning · Toronto</p>
-      <ul class="contact">
-        {contact.map((c) => <li><a href={c.href} target={ext(c.href)} rel="noopener">{c.label}</a></li>)}
-      </ul>
+  <section class="hero" data-hero aria-label="Introduction">
+    <canvas class="water" aria-hidden="true"></canvas>
+    <canvas class="lines" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1><span>Vinod</span><span>Anbalagan</span></h1>
+      <p>I build world models and test what they have really learned.</p>
+      <p class="acts"><a class="btn primary" href="/cv">See my resume</a><a class="btn" href="#work">See my work</a></p>
+    </div>
+    <div class="foot">
+      <p><b>This brush is a small world model.</b> It is learning currents it cannot see, and the fine strokes are futures it imagines. <span class="mouse">Move to lead it, click to stir the water.</span><span class="touch">Tap to lead it and stir the water.</span> <span data-status></span></p>
+      <button class="btn" type="button" data-pause>Pause</button>
+    </div>
+  </section>
+  <script>import '../scripts/hero';</script>
+
+  <section class="wrap about">
+    <img src={site.photo} alt="Portrait of Vinod Anbalagan" width="260" height="260" />
+    <div>
+      {site.about.map((p) => <p class="bio">{p}</p>)}
+      <ul class="links">{contact.map((c) => <li><a class="chip" href={c.href} target={ext(c.href)} rel="noopener">{c.label}</a></li>)}</ul>
     </div>
   </section>
 
-  <section class="narrow about">
-    {site.about.map((p) => <p>{p}</p>)}
-  </section>
-
-  <section class="narrow block-s">
-    <h2 class="sec">Research themes</h2>
-    <div class="themes">
-      {themes.map((t, i) => (
-        <div class="theme">
-          <span class="num">0{i + 1}</span>
-          <h3>{t.title}</h3>
-          <p>{t.text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="narrow block-s">
-    <h2 class="sec">News</h2>
-    <ul class="news">
-      {news.map((n) => (
-        <li><span class="when">{n.date}</span><a href={n.href} target={ext(n.href)} rel="noopener">{n.text}</a></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="narrow block-s">
-    <h2 class="sec">Research</h2>
-    <ul class="list">
-      {work.map((w) => (
-        <li>
-          <a class="thumb" href={w.href} target={ext(w.href)} rel="noopener" aria-hidden="true" tabindex="-1">
-            <img src={w.thumb} alt="" loading="lazy" />
-          </a>
-          <div>
+  <section class="wrap" id="work">
+    <h2 class="big">Research you can poke at</h2>
+    {work.map((w) => {
+      const Fig = w.figure ? figures[w.figure] : null;
+      return (
+        <article class="piece">
+          <div class="txt">
             <h3><a href={w.href} target={ext(w.href)} rel="noopener">{w.title}</a></h3>
-            <p class="sub">{w.sub}</p>
+            <p>{w.sub}</p>
             <p class="status">{w.status}</p>
-            <p class="tags">{w.tags.filter((t) => t.href).map((t) => <a href={t.href} target={ext(t.href)} rel="noopener">{t.label}</a>)}</p>
+            <p class="links">{w.tags.filter((t) => t.href).map((t) => <a class="chip" href={t.href} target={ext(t.href)} rel="noopener">{t.label}</a>)}</p>
           </div>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a href="/research">All research →</a></p>
+          <div class="pic">{Fig ? <Fig /> : w.thumb && <img src={w.thumb} alt="" loading="lazy" />}</div>
+        </article>
+      );
+    })}
+    <p class="more"><a href="/research">Read about all of it in detail</a></p>
   </section>
 
-  <section class="narrow block-s">
-    <h2 class="sec">Writing</h2>
-    <ul class="list">
-      {latest.map((e) => (
-        <li>
-          <a class="thumb" href={e.href} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            {e.img ? <img src={e.img} alt="" loading="lazy" /> : <span class="blank" />}
-          </a>
-          <div>
-            <h3><a href={e.href} target="_blank" rel="noopener">{e.title}</a></h3>
-            <p class="sub">{e.dek}</p>
-            <p class="status">{e.byline ?? 'The Meta Gradient'} · {fmtDate(e.date)}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a href="/writing">All writing →</a></p>
+  <section class="wrap two">
+    <div>
+      <h2>Writing</h2>
+      <ul class="essays">
+        {latest.map((e) => (
+          <li><a href={e.href} target="_blank" rel="noopener">
+            {e.img && <img src={e.img} alt="" loading="lazy" />}
+            <span><strong>{e.title}</strong><small>{fmtDate(e.date)}</small></span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="more"><a href="/writing">All writing</a></p>
+    </div>
+    <div>
+      <h2>News</h2>
+      <ul class="news">{news.slice(0, 6).map((n) => <li><small>{n.date}</small><a href={n.href} target={ext(n.href)} rel="noopener">{n.text}</a></li>)}</ul>
+    </div>
   </section>
 
-  <section class="narrow block-s">
-    <h2 class="sec">Opportunities</h2>
-    <p class="open">{site.openTo}</p>
-    <p class="open">The easiest way to reach me is <a href={`mailto:${site.email}`}>email</a> or a <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn message</a>.</p>
+  <section class="wrap open">
+    <h2 class="big">Let's talk</h2>
+    <div>
+      <p>{site.openTo}</p>
+      <p>The easiest way to reach me is <a href={`mailto:${site.email}`}>{site.email}</a> or a <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn message</a>.</p>
+    </div>
   </section>
 </Base>
 
 <style>
-  .banner {
-    position: relative; height: clamp(170px, 24vw, 300px);
-    background-size: cover; background-position: center 80%;
-    background-color: var(--bg-soft);
-  }
-  .banner::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to bottom, transparent, var(--bg)); }
-  .credit { position: absolute; right: 12px; top: 10px; z-index: 1; font-family: 'Inter', system-ui, sans-serif; font-size: .68rem; color: #fff; opacity: .8; text-decoration: none; text-shadow: 0 1px 3px #0008; }
-  .credit:hover { opacity: 1; color: #fff; }
-  .intro { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: clamp(1.4rem, 4vw, 2.4rem); margin-top: calc(-1 * clamp(70px, 9vw, 110px)); padding: 0 0 1.6rem; }
-  .photo { border: 5px solid var(--bg); box-shadow: 0 2px 14px #0000001a; }
-  .photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; flex: none; background: var(--bg-soft); }
-  .intro h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: .35rem; }
-  .role { color: var(--ink-soft); margin: 0 0 .9rem; font-size: 1.08rem; }
-  .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; font-family: 'Inter', system-ui, sans-serif; font-size: .82rem; }
-  .contact a { display: inline-block; text-decoration: none; padding: .25em .75em; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); }
-  .contact a:hover { border-color: var(--accent); color: var(--accent); }
-  @media (max-width: 600px) { .intro { flex-direction: column; align-items: flex-start; } .photo { width: 150px; height: 150px; } }
+  .hero { position: relative; height: calc(100svh - 64px); min-height: 600px; max-height: 1100px; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .copy, .foot { position: absolute; z-index: 1; left: clamp(1.25rem, 4.5vw, 4.5rem); }
+  .copy { top: 50%; transform: translateY(-56%); }
+  h1 { font-size: clamp(4rem, 11.2vw, 11rem); font-weight: 400; line-height: .8; letter-spacing: -.045em; margin-left: -.035em; }
+  h1 span { display: block; }
+  .copy p { font-size: clamp(1.25rem, 1.9vw, 1.65rem); line-height: 1.35; margin: 2.2rem 0 1.5rem; max-width: 24ch; }
+  .copy .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; max-width: none; }
+  .foot { right: clamp(1.25rem, 4.5vw, 4.5rem); bottom: 1.3rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; font: 400 .92rem/1.5 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
+  .foot p { margin: 0; max-width: 74ch; } .foot b { font-weight: 600; color: var(--ink); } .foot [data-status] { color: var(--accent); } .touch { display: none; } @media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
+  .foot .btn { flex: none; }
 
-  .about p { font-size: 1.12rem; line-height: 1.65; }
-  .about .now { color: var(--ink-soft); }
+  .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(1.6rem, 5vw, 4.5rem); align-items: center; padding: clamp(4rem, 9vw, 7.5rem) 0; }
+  .about img { width: 100%; height: auto; border-radius: 50%; }
+  .bio { font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.42; margin-bottom: 1.4rem; text-wrap: pretty; }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
 
-  .block-s { margin-top: clamp(2.8rem, 6vw, 4rem); }
-  .sec { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); margin: 0 0 1.2rem; }
+  .big { font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; font-weight: 400; letter-spacing: -.03em; }
+  #work { scroll-margin-top: 90px; }
+  .piece { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.8rem clamp(2rem, 6vw, 6rem); padding: clamp(2.6rem, 5.5vw, 4.6rem) 0; border-bottom: 1px solid var(--rule); align-items: center; }
+  .piece h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: .8rem; } .piece h3 a { text-decoration: none; }
+  .piece .txt p { color: var(--ink-soft); } .piece .status { font: 400 .92rem/1.5 'Inter', system-ui, sans-serif; }
+  .pic img { width: 100%; border-radius: 6px; }
+  .more { margin-top: 1.4rem; }
 
-  .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-  .theme h3 { font-size: 1.12rem; margin: .3rem 0 .4rem; }
-  .theme p { font-size: .97rem; color: var(--ink-soft); margin: 0; }
-  .num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .7rem; color: var(--accent); }
-  @media (max-width: 680px) { .themes { grid-template-columns: 1fr; } }
-
-  .news { list-style: none; padding: 0; margin: 0; }
-  .news li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; font-size: 1.02rem; }
-  .news .when { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .74rem; color: var(--ink-faint); padding-top: .35rem; }
-  .news a { text-decoration: none; color: var(--ink-soft); }
+  .two { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 6vw, 6rem); padding: clamp(4rem, 9vw, 7rem) 0; }
+  .two h2 { margin-bottom: 1.2rem; }
+  .two ul { list-style: none; padding: 0; margin: 0; }
+  small { font: 400 .86rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-faint); }
+  .essays a { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: .7rem 0; text-decoration: none; }
+  .essays img { width: 132px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; background: var(--bg-soft); }
+  .essays strong { display: block; font-weight: 500; font-size: 1.22rem; line-height: 1.22; margin-bottom: .2rem; }
+  .news li { padding: .6rem 0; } .news small { display: block; } .news a { text-decoration: none; font-size: 1.05rem; line-height: 1.45; color: var(--ink-soft); display: block; }
   .news a:hover { color: var(--accent); }
+  .open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.4rem clamp(2rem, 6vw, 6rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
 
-  .list { list-style: none; padding: 0; margin: 0; }
-  .list li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 1.3rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
-  .list li:last-child { border-bottom: 0; }
-  .thumb { display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: var(--bg-soft); border: 1px solid var(--rule); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-  .thumb:hover img { transform: scale(1.03); }
-  .list h3 { font-size: 1.22rem; margin: 0 0 .3rem; line-height: 1.25; }
-  .list h3 a { text-decoration: none; }
-  .list .sub { color: var(--ink-soft); font-size: 1rem; margin: 0 0 .35rem; }
-  .list .status { font-family: 'Inter', system-ui, sans-serif; font-size: .8rem; color: var(--ink-faint); margin: 0 0 .3rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: 'Inter', system-ui, sans-serif; font-size: .82rem; margin: 0; }
-  .tags a { color: var(--accent); text-decoration: none; }
-  .tags a:hover { text-decoration: underline; }
-  @media (max-width: 600px) { .list li { grid-template-columns: 110px minmax(0, 1fr); gap: .9rem; } }
-
-  .ks { width: 100%; height: 100%; display: block; }
-  .ks rect { fill: var(--occluder); stroke: var(--occluder-line); }
-  .ks rect.ghost { fill: none; stroke: var(--accent); stroke-dasharray: 3 2.5; }
-  .ks .agent { fill: var(--ink); }
-  .ks .line { stroke: var(--rule); }
-
-  .more { font-family: 'Inter', system-ui, sans-serif; font-size: .88rem; margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
-  .more a { color: var(--ink-soft); text-decoration: none; }
-  .more a:hover { color: var(--accent); }
-  .open { color: var(--ink-soft); max-width: 62ch; }
+  @media (max-width: 820px) {
+    .copy { top: auto; bottom: 9.4rem; transform: none; } h1 { font-size: clamp(3.9rem, 19.5vw, 7rem); }
+    .copy p { margin: 1.3rem 0 1rem; } .foot { bottom: .9rem; font-size: .84rem; align-items: end; }
+    .about, .piece, .two, .open { grid-template-columns: minmax(0, 1fr); } .about img { width: 180px; }
+  }
 </style>

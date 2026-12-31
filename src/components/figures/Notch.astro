@@ -1,0 +1,37 @@
+---
+// Per-replan regret from the Notch case study (three groups, already scaled 0 to 1). `noise` is the solver-noise level.
+import P from '../../data/notch-points.json';
+const rows = [['Same state, other seed', P.seed], ['Nothing happened', P.nothing], ['Teleported', P.teleport]] as const;
+const rnd = (i: number) => { const v = Math.sin(i * 57.3) * 9999; return v - Math.floor(v); };
+---
+<figure class="fig" data-notch data-p={JSON.stringify({ nothing: P.nothing, teleport: P.teleport })}>
+  <div class="plot">
+    {rows.map(([name, v], r) => (
+      <div class="row"><span>{name}</span>{v.map((x, i) => <i class:list={{ red: r === 2 }} data-x={x} style={`left:${x * 100}%;top:${38 + rnd(i + r * 200) * 40}%`} />)}</div>
+    ))}
+    <div class="cut" style={`left:${P.noise * 100}%`} />
+  </div>
+  <label><span>Alarm level: drag to choose how big a change of plan counts</span><input type="range" min="0" max="1" step="0.002" value={P.noise} /></label>
+  <figcaption aria-live="polite">Catches <b class="red" data-t></b> of teleports, but <b data-f></b> of quiet moments raise the alarm too.</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-notch]').forEach((f) => {
+    const P = JSON.parse(f.dataset.p!), r = f.querySelector('input')!, dots = [...f.querySelectorAll<HTMLElement>('i')];
+    const share = (v: number[], c: number) => `${Math.round((100 * v.filter((x) => x > c).length) / v.length)}%`;
+    const go = () => {
+      const c = +r.value; f.querySelector<HTMLElement>('.cut')!.style.left = `${c * 100}%`;
+      dots.forEach((d) => d.classList.toggle('under', +d.dataset.x! <= c));
+      f.querySelector('[data-t]')!.textContent = share(P.teleport, c); f.querySelector('[data-f]')!.textContent = share(P.nothing, c);
+    };
+    r.addEventListener('input', go); go();
+  });
+</script>
+<style>
+  .plot { position: relative; } .row { position: relative; height: 82px; border-top: 1px solid var(--rule); }
+  .row span { position: absolute; left: 0; top: .5rem; font: 400 .92rem/1.3 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
+  i { position: absolute; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 55% 45% 50% 50%; background: var(--ink); opacity: .72; transition: opacity .15s; }
+  i.red { background: var(--accent); } i.under { opacity: .16; }
+  .cut { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+  label { display: grid; gap: .2rem; font: 400 .95rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); margin: .4rem 0 .6rem; }
+  input { width: 100%; accent-color: var(--ink); height: 32px; margin: 0; }
+</style>

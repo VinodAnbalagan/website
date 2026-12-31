@@ -18,19 +18,6 @@ export const site = {
     'Open to research engineer, research assistant, and research internship opportunities, as well as funded MS/PhD positions, in world models, embodied AI and robot learning, representation learning, multimodal AI, and scientific ML.',
 };
 
-// Home banner: "Serene Japanese Zen Garden in Spring" by Leongsan Tung on Pexels (free Pexels licence).
-export const banner = {
-  src: 'https://images.pexels.com/photos/35145770/pexels-photo-35145770.jpeg?auto=compress&cs=tinysrgb&w=2400',
-  credit: 'Leongsan Tung',
-  page: 'https://www.pexels.com/photo/serene-japanese-zen-garden-in-spring-35145770/',
-};
-
-export const themes = [
-  { title: 'World models', text: 'Learning models of the world that agents can plan and act with, and checking what those models really capture.' },
-  { title: 'Architectures and learning algorithms', text: 'How different model designs and training methods change what a world model learns, and how well it holds up.' },
-  { title: 'Robot learning', text: 'Robots are where world models meet physics, real time and limited compute, so they are where ideas get tested.' },
-];
-
 // Short, dated items for the home page. Newest first.
 export const news = [
   { date: 'Dec 2026', text: 'New essay: Teaching a Pipeline to Hear Silent Films. Three multimodal experiments in Pixeltable: silent-film Foley, a hallucination checker, and a lecture in five languages.', href: 'https://vinodanbalagan.substack.com/p/teaching-a-pipeline-to-hear-silent' },
@@ -138,3 +125,36 @@ export const writing: Essay[] = [
 
 export const fmtDate = (d: string) =>
   new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Selected work on the home page, in order. `figure` names a component in src/components/figures
+// (see the map at the top of src/pages/index.astro); leave it out and `thumb` is shown instead.
+export const work: { title: string; sub: string; status: string; href: string; figure?: string; thumb?: string; tags: { label: string; href: string }[] }[] = [
+  {
+    title: 'CulturalRiddles', figure: 'riddles',
+    sub: 'Original riddles from 62 communities in 51 languages, and what 28 model configurations get wrong about them. I am co-first author and cross-team lead, with the Cohere Labs Open Science Community.',
+    status: 'arXiv preprint, October 2026. Presented at MRL 2026 (EMNLP), under review at TACL.',
+    href: '/research#culturalriddles',
+    tags: [{ label: 'Paper', href: arxiv.url }, { label: 'Blog', href: riddles.blog }, { label: 'Dashboard', href: riddles.dashboard }, { label: 'Dataset', href: riddles.dataset }],
+  },
+  {
+    title: unlearn.title, figure: 'unlearning',
+    sub: 'I made a model forget 34 facts in English, then asked for them in Tamil. Did it really forget, or just learn to hide the answer?',
+    status: 'Lexsi Labs AI Safety & Alignment Hackathon, November 2026.',
+    href: '/research#unlearning',
+    tags: [{ label: 'Interactive Space', href: unlearn.space }, { label: 'Article', href: unlearn.article }, { label: 'Code', href: unlearn.code }],
+  },
+  {
+    title: trust.title, figure: 'trust',
+    sub: "When do world-model dreams break? Over 1,200 dreams, a model's own uncertainty signals proved good alarms, not forecasts: no warning before the median break.",
+    status: `${trust.context}, ${trust.date}.`,
+    href: '/research#trust-horizon',
+    tags: [{ label: 'Interactive explainer', href: trust.app }, { label: 'Code', href: trust.code }, { label: 'Course portfolio', href: trust.portfolio }],
+  },
+  {
+    title: project.name, figure: 'notch',
+    sub: "What does a change of plan measure? A world-model planner's changes of plan detect real events, but mostly track the planner's own noise and uncertainty.",
+    status: 'Case study, independent research, November 2026.',
+    href: '/research#notch',
+    tags: [{ label: 'Write-up', href: project.page }, { label: 'Code and data', href: project.code }],
+  },
+];
