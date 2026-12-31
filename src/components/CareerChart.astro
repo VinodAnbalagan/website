@@ -1,5 +1,5 @@
 ---
-import { experience, projects, education, fields, next, type Entry } from '../data/cv';
+import { experience, projects, education, fields, next, between, skillList, type Entry } from '../data/cv';
 import { writing, fmtDate } from '../data/site';
 
 const essayField: Record<string, string> = {
@@ -17,8 +17,13 @@ const items = [
     from: w.date.slice(0, 7), day: +w.date.slice(8, 10), to: w.date.slice(0, 7), field: essayField[w.group], skills: [], points: [w.dek], links: [{ label: 'Read it', href: w.href }],
   })),
 ];
+const all = [...experience, ...projects];
+const used = skillList.map((s) => ({ s, n: all.filter((e) => e.skills.includes(s)).length })).filter((k) => k.n).sort((a, b) => b.n - a.n);
 const today = new Date().toISOString().slice(0, 7);
 ---
+<div class="skillpick" role="group" aria-label="Highlight a skill on the career chart" data-skillpick>
+  {used.map((k) => <button type="button" aria-pressed="false" data-skill={k.s}>{k.s}</button>)}
+</div>
 <div class="career" data-career>
   <div class="scroll" tabindex="0" role="group" aria-label="Career chart. The same information is in the plain CV below.">
     <svg></svg>
@@ -34,10 +39,15 @@ const today = new Date().toISOString().slice(0, 7);
     <li class="soft">Time is stretched from 2025, where most of the work is. The pale branches are what comes next, not a forecast.</li>
   </ul>
 </div>
-<script type="application/json" id="career-data" set:html={JSON.stringify({ items, fields, next, today }).replace(/</g, '\\u003c')} />
+<script type="application/json" id="career-data" set:html={JSON.stringify({ items, fields, next, between, today }).replace(/</g, '\\u003c')} />
 <script>import '../scripts/career';</script>
 
 <style is:global>
+  .skillpick { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; margin-bottom: 1.6rem; }
+  .skillpick button { font: 400 .95rem/1.2 'Inter', system-ui, sans-serif; min-height: 36px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); cursor: pointer; }
+  .skillpick button:hover, .skillpick button[aria-pressed='true'] { color: var(--accent); }
+  .skillpick button[aria-pressed='true'] { border-color: var(--accent); }
+  @media (max-width: 760px) { .skillpick { flex-wrap: nowrap; overflow-x: auto; } .skillpick button { flex: none; min-height: 44px; } }
   .career { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
   .career .scroll { grid-column: 1 / -1; grid-row: 1; }
   .career .scroll { overflow-x: auto; }

@@ -2,7 +2,7 @@
 type Item = { id: string; kind: string; title: string; short: string; org: string; date: string; from: string; to?: string; day?: number; field: string; skills: string[]; points: string[]; links?: { label: string; href: string }[]; path?: string };
 const host = document.querySelector<HTMLElement>('[data-career]');
 if (host) {
-  const { items, fields, next, today } = JSON.parse(document.getElementById('career-data')!.textContent!) as { items: Item[]; fields: string[]; next: string[]; today: string };
+  const { items, fields, next, between, today } = JSON.parse(document.getElementById('career-data')!.textContent!) as { items: Item[]; fields: string[]; next: string[]; between: { after: string; text: string[] }[]; today: string };
   const box = host.querySelector<HTMLElement>('.scroll')!, svg = box.querySelector('svg')!, aside = host.querySelector('aside')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -12,7 +12,7 @@ if (host) {
   const wide = (s: string, font = "500 14px Inter, system-ui, sans-serif") => { ruler.font = font; return ruler.measureText(s).width; };
   const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
   const wob = (s: number) => { const i = Math.floor(s), f = s - i, u = f * f * (3 - 2 * f); return rnd(i) * (1 - u) + rnd(i + 1) * u - 0.5; };
-  let selected = 'riddles', skill = '', shown = calm, w0 = 0;
+  let selected = 'riddles', skill = '', peek = '', shown = calm, w0 = 0;
 
   /** A closed shape around a centre line, with a hand-wavering width. */
   function brush(pts: number[][], seed: number) {
@@ -71,6 +71,11 @@ if (host) {
       for (let x = a; x <= b; x += 7) pts.push([x, yy + 3 * wob(x / 60), 12]);
       prev = [b, yy];
     });
+    const notes = between.map((n) => {
+      const i = line.findIndex((e) => e.id === n.after), a = line[i], b = line[i + 1]; if (!a?.to || !b) return '';
+      const mx = (X(num(a.to, true)) + X(num(b.from))) / 2, my = (Y(a.field) + Y(b.field)) / 2;
+      return `<path class="guide" d="M${mx + 6} ${my + 4}L${mx + 34} ${my + 22}"/>` + n.text.map((t, k) => `<text class="soft" x="${mx + 40}" y="${my + 27 + k * 18}">${esc(t)}</text>`).join('');
+    });
     const strokes = [brush(pts, 1)];
     for (const it of items.filter((i) => i.path === 'branch')) {
       const x = X(num(it.from)), b = it.to ? X(num(it.to, true)) : X(now), yy = Y(it.field), p = [[x - 104, Y(fields[0]), 7], ...join([x - 104, Y(fields[0])], [x + 6, yy], 7, 6, 11)];
@@ -109,7 +114,7 @@ if (host) {
     const names = fields.map((f, r) => `<text class="soft" x="${l}" y="${yc[r] + (placed.some((p) => p.field === f && p.x < 220) ? 36 : 5)}">${esc(f)}</text>`);
     svg.setAttribute('width', String(w)); svg.setAttribute('height', String(h)); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.innerHTML = `<defs><filter id="wet" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045 .16" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
-      <clipPath id="wipe"><rect x="0" y="0" width="${w}" height="${h}"/></clipPath></defs>${names.join('')}<g clip-path="url(#wipe)"><g class="ink" filter="url(#wet)">${strokes.map((d) => `<path d="${d}"/>`).join('')}</g><g>${fans.join('')}</g></g>${marks.join('')}${essays.join('')}`;
+      <clipPath id="wipe"><rect x="0" y="0" width="${w}" height="${h}"/></clipPath></defs>${names.join('')}<g clip-path="url(#wipe)"><g class="ink" filter="url(#wet)">${strokes.map((d) => `<path d="${d}"/>`).join('')}</g><g>${fans.join('')}</g></g>${notes.join('')}${marks.join('')}${essays.join('')}`;
     host!.style.setProperty('--free', `${yc[2] + (side(fields[2]) ? 74 : 50)}px`);
     paint(); if (box.scrollWidth > box.clientWidth) box.scrollLeft = w * 0.42;
   }
@@ -126,7 +131,7 @@ if (host) {
   function paint() {
     svg.querySelectorAll<SVGGElement>('.it').forEach((g) => {
       const it = items.find((i) => i.id === g.dataset.id)!;
-      g.classList.toggle('on', it.id === selected); g.classList.toggle('off', !!skill && !it.skills.includes(skill));
+      g.classList.toggle('on', it.id === selected); g.classList.toggle('off', !!(peek || skill) && !it.skills.includes(peek || skill));
     });
     const it = items.find((i) => i.id === selected); if (!it) return;
     const links = (it.links ?? []).map((l) => `<a class="chip" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
@@ -136,7 +141,17 @@ if (host) {
   const choose = (e: Event) => { const g = (e.target as Element).closest<SVGGElement>('.it'); if (g) { selected = g.dataset.id!; paint(); } };
   svg.addEventListener('click', choose);
   svg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
-  document.addEventListener('cv:skill', (e) => { skill = (e as CustomEvent<string>).detail; paint(); });
+  const bar = document.querySelector<HTMLElement>('[data-skillpick]')!;
+  const over = (e: Event) => { const s = (e.target as Element).closest<HTMLElement>('[data-skill]')?.dataset.skill ?? ''; if (s !== peek) { peek = s; paint(); } };
+  if (matchMedia('(hover: hover)').matches) { bar.addEventListener('pointerover', over); bar.addEventListener('pointerleave', () => { peek = ''; paint(); }); }
+  bar.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-skill]');
+    if (b) document.dispatchEvent(new CustomEvent('cv:skill', { detail: b.dataset.skill === skill ? '' : b.dataset.skill }));
+  });
+  document.addEventListener('cv:skill', (e) => {
+    skill = (e as CustomEvent<string>).detail;
+    bar.querySelectorAll<HTMLElement>('[data-skill]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.skill === skill))); paint();
+  });
   document.addEventListener('cv:item', (e) => { selected = (e as CustomEvent<string>).detail; paint(); });
 
   document.fonts.ready.then(() => {

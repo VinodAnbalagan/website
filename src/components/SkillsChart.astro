@@ -37,16 +37,18 @@ const dab = (seed: number) => {
   t?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button'); if (!b) return;
     if (b.dataset.skill) {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      t.querySelectorAll('[data-skill]').forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
-      t.classList.toggle('picked', on);
-      document.dispatchEvent(new CustomEvent('cv:skill', { detail: on ? b.dataset.skill : '' }));
+      document.dispatchEvent(new CustomEvent('cv:skill', { detail: b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.skill }));
     } else {
       document.dispatchEvent(new CustomEvent('cv:item', { detail: b.dataset.item }));
       t.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel'));
       t.querySelectorAll(`[data-item="${b.dataset.item}"]`).forEach((x) => x.classList.add('sel'));
       document.querySelector('[data-career]')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     }
+  });
+  document.addEventListener('cv:skill', (e) => {
+    const s = (e as CustomEvent<string>).detail;
+    t?.querySelectorAll<HTMLElement>('[data-skill]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.skill === s)));
+    t?.classList.toggle('picked', !!s);
   });
 </script>
 

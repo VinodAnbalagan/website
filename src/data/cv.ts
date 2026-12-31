@@ -36,6 +36,9 @@ export interface Entry {
 /** Where the line goes next. These are the imagined branches at the right edge of the chart. */
 export const next = ['A small world model, built from scratch', 'Manipulation policies for a robotic hand', 'World models for ecology'];
 
+/** Undated work between two entries on the main line, written along the thin part of the stroke. */
+export const between = [{ after: 'windsor', text: ['Earlier career: supply chain operations,', 'procurement and process optimization'] }];
+
 export const summary = [
   'Machine learning engineer and independent researcher working on one question: when a model succeeds, has it learned the structure of the problem, or cues that happen to correlate with it? I build the datasets and probes that answer it, and am now taking it into world models and model-based learning for embodied agents.',
   'Co-first author and cross-team lead on a 51-language benchmark with the Cohere Labs Open Science Community; 2nd place in the Adaption Labs AutoScientist Challenge.',
