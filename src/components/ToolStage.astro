@@ -1,0 +1,31 @@
+---
+// Runs a tool inside the site. Any link inside [data-run] opens here as a live page;
+// without JavaScript, or with a modified click, it opens in a new tab as usual.
+---
+<dialog class="stage" data-stage aria-labelledby="stage-t">
+  <div class="bar"><h2 id="stage-t" data-t></h2><a class="chip" data-full target="_blank" rel="noopener">Open in its own tab</a><button class="btn" type="button" data-close>Close</button></div>
+  <div class="screen"><p>Starting the tool. This can take a few seconds.</p></div>
+</dialog>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('[data-stage]')!, screen = d.querySelector('.screen')!;
+  document.querySelectorAll<HTMLElement>('[data-run]').forEach((r) => r.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a');
+    if (!a || !a.closest('li') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const name = a.querySelector('strong')?.textContent ?? 'Tool', f = document.createElement('iframe');
+    d.querySelector('[data-t]')!.textContent = name; d.querySelector<HTMLAnchorElement>('[data-full]')!.href = a.href;
+    f.src = a.href; f.title = `${name}, running live`; screen.append(f);
+    document.documentElement.style.overflow = 'hidden'; d.showModal();
+  }));
+  d.addEventListener('close', () => { screen.querySelector('iframe')?.remove(); document.documentElement.style.overflow = ''; });
+  d.addEventListener('click', (e) => { if (e.target === d || (e.target as Element).closest('[data-close]')) d.close(); });
+</script>
+<style>
+  .stage { width: min(1240px, 96vw); height: min(900px, 94dvh); max-width: none; max-height: none; padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); overflow: hidden; }
+  .stage[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .stage::backdrop { background: rgb(20 22 31 / .55); }
+  .bar { display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem .7rem 1.2rem; } .bar h2 { font-size: 1.4rem; margin-right: auto; }
+  .screen { position: relative; } .screen p { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; margin: 0; color: var(--ink-soft); }
+  .screen :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 600px) { .stage { width: 100vw; height: 100dvh; border: 0; border-radius: 0; } .bar .chip { display: none; } }
+</style>

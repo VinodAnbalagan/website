@@ -4,6 +4,7 @@ import Riddles from '../components/figures/Riddles.astro';
 import Unlearning from '../components/figures/Unlearning.astro';
 import Trust from '../components/figures/Trust.astro';
 import Notch from '../components/figures/Notch.astro';
+import ToolStage from '../components/ToolStage.astro';
 import Shelf from '../components/Shelf.astro';
 import { site, links, news, work, tools, trust, writing } from '../data/site';
 
@@ -61,10 +62,12 @@ const contact = [
     <p class="more"><a href="/research">Read about all of it in detail</a></p>
   </section>
 
-  <section class="wrap tools">
+  <section class="wrap tools" data-run>
     <Shelf title="Nine small tools for thinking in chances" items={tools} />
-    <p class="more">I built these in Stanford University's Probability for AI. <a href={trust.portfolio} target="_blank" rel="noopener">See the verified portfolio</a></p>
+    <p class="more">I built these in Stanford University's Probability for AI. Pick one and it runs right here. <a href={trust.portfolio} target="_blank" rel="noopener">See the verified portfolio</a></p>
   </section>
+
+  <ToolStage />
 
   <section class="wrap recent">
     <Shelf title="Writing" items={latest} />
