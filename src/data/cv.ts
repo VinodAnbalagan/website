@@ -102,7 +102,7 @@ export const projects: Entry[] = [
     org: "Stanford, based on CS109 (certificate of completion)",
     date: 'Oct to Nov 2026',
     points: [
-      'Portfolio of course work on the probability modern AI is built on: conditional probability, independence, random variables, maximum likelihood and gradient ascent, logistic regression, neural networks and probabilistic evaluation.',
+      'Built nine interactive tools on the probability modern AI is built on, from finding planets in Kepler data to editing a fact inside GPT-2: conditional probability, independence, random variables, maximum likelihood and gradient ascent, logistic regression, neural networks and probabilistic evaluation.',
       'Final project, Trust Horizon (below), verified by course staff.',
     ],
     links: [
@@ -147,7 +147,7 @@ export const projects: Entry[] = [
     date: 'Nov 2026',
     points: [
       'Built a controlled bilingual testbed (96 invented people, a never-learned twin model) to test whether unlearning removes knowledge or only hides it; chained CircuitKIT circuit discovery with SafeTune NPO unlearning on Tiny Aya Global.',
-      'Found that 34/34 facts silenced in English were still answered in Tamil, and that unlearned models suppress answers below a never-learned baseline (Jacobian-lens top-10 access 0 to 21% vs 83 to 93%), a detectable trace of unlearning.',
+      'Found that all 34 times a fact was silenced in English, across three versions of the experiment, it was still answered in Tamil, and that unlearned models suppress answers below a never-learned baseline (Jacobian-lens top-10 access 0 to 21% vs 83 to 93%), a detectable trace of unlearning.',
       'Pre-registered every run; validated the automatic judge against 2,022 blind human labels (κ 0.96); published models, data, all run logs and an interactive explainer.',
     ],
     links: [
@@ -256,14 +256,16 @@ export const toolbox = [
   ['Programming & Viz', 'Python · SQL · Bash · Matplotlib · Plotly'],
 ];
 
+// `mark` is a short symbol for the subject, drawn as an ink seal. Issuers' logos are not used:
+// Stanford and NVIDIA both require written permission.
 export const certs = [
-  'Stanford Probability for AI, Certificate of Completion (2026)',
-  'University of Alberta Reinforcement Learning Specialization (2026)',
-  'Cohere Labs ML Summer School (2026)',
-  'Microsoft Azure AI-900 (2025)',
-  'OpenEDG Python Professional Certificate (2025)',
-  'Stanford Online Machine Learning Specialization (2024)',
-  'NVIDIA AI Infrastructure and Operations Fundamentals (2024)',
+  { mark: 'P(x)', title: 'Probability for AI', by: 'Stanford University', year: '2026', href: trust.cert },
+  { mark: 'π', title: 'Reinforcement Learning Specialization', by: 'University of Alberta', year: '2026' },
+  { mark: 'ML', title: 'ML Summer School', by: 'Cohere Labs', year: '2026' },
+  { mark: 'AI', title: 'Azure AI-900', by: 'Microsoft', year: '2025' },
+  { mark: 'Py', title: 'Python Professional Certificate', by: 'OpenEDG', year: '2025' },
+  { mark: '∇', title: 'Machine Learning Specialization', by: 'Stanford Online', year: '2024' },
+  { mark: 'GPU', title: 'AI Infrastructure and Operations Fundamentals', by: 'NVIDIA', year: '2024' },
 ];
 
 export const contact = [

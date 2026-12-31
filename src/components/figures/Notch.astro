@@ -1,37 +1,51 @@
 ---
-// Per-replan regret from the Notch case study (three groups, already scaled 0 to 1). `noise` is the solver-noise level.
+// Regret at the matched replan in the Notch case study: 35 runs with a teleport, 36 with no event (scaled 0 to 1).
+// `noise` is the 95th percentile of the planner's own seed-to-seed noise, and is where the slider starts.
 import P from '../../data/notch-points.json';
-const rows = [['Same state, other seed', P.seed], ['Nothing happened', P.nothing], ['Teleported', P.teleport]] as const;
-const rnd = (i: number) => { const v = Math.sin(i * 57.3) * 9999; return v - Math.floor(v); };
+const desc = (v: number[]) => [...v].sort((a, b) => b - a);
+const rows = [
+  { key: 't', name: 'The robot was secretly moved', v: desc(P.teleport), d: 'M3 30C14 12 26 12 38 20', jump: true },
+  { key: 'n', name: 'Nothing happened', v: desc(P.nothing), d: 'M3 30C18 8 42 8 58 22S88 34 97 14', jump: false },
+];
 ---
-<figure class="fig" data-notch data-p={JSON.stringify({ nothing: P.nothing, teleport: P.teleport })}>
-  <div class="plot">
-    {rows.map(([name, v], r) => (
-      <div class="row"><span>{name}</span>{v.map((x, i) => <i class:list={{ red: r === 2 }} data-x={x} style={`left:${x * 100}%;top:${38 + rnd(i + r * 200) * 40}%`} />)}</div>
-    ))}
-    <div class="cut" style={`left:${P.noise * 100}%`} />
-  </div>
-  <label><span>Alarm level: drag to choose how big a change of plan counts</span><input type="range" min="0" max="1" step="0.002" value={P.noise} /></label>
-  <figcaption aria-live="polite">Catches <b class="red" data-t></b> of teleports, but <b data-f></b> of quiet moments raise the alarm too.</figcaption>
+<figure class="fig" data-notch data-noise={P.noise}>
+  <p class="take">It catches every real jump, and cries wolf when there is none.</p>
+  <p class="how">A robot keeps re-planning as it moves, and a big change of plan rings an alarm. Does the alarm mean something happened?</p>
+  {rows.map((r) => (
+    <div class="r">
+      <svg viewBox="0 0 100 40" aria-hidden="true"><path d={r.d} />{r.jump && <><path class="j" d="M41 21L66 9" /><path d="M69 8C80 6 88 14 97 28" /></>}</svg>
+      <p><span>{r.name}</span><span>alarm rang in <b data-n={r.key}></b> of {r.v.length} runs</span></p>
+      <div class="d" aria-hidden="true">{r.v.map((x) => <i data-x={x} class={r.key} />)}</div>
+    </div>
+  ))}
+  <label><span>Make the alarm harder to set off</span><input type="range" min="0.5" max="0.98" step="0.002" value={P.noise} /></label>
+  <figcaption aria-live="polite" data-say></figcaption>
 </figure>
 <script>
   document.querySelectorAll<HTMLElement>('[data-notch]').forEach((f) => {
-    const P = JSON.parse(f.dataset.p!), r = f.querySelector('input')!, dots = [...f.querySelectorAll<HTMLElement>('i')];
-    const share = (v: number[], c: number) => `${Math.round((100 * v.filter((x) => x > c).length) / v.length)}%`;
+    const r = f.querySelector('input')!, noise = +f.dataset.noise!, all = [...f.querySelectorAll<HTMLElement>('i')];
     const go = () => {
-      const c = +r.value; f.querySelector<HTMLElement>('.cut')!.style.left = `${c * 100}%`;
-      dots.forEach((d) => d.classList.toggle('under', +d.dataset.x! <= c));
-      f.querySelector('[data-t]')!.textContent = share(P.teleport, c); f.querySelector('[data-f]')!.textContent = share(P.nothing, c);
+      const c = +r.value, on = (k: string) => all.filter((d) => d.classList.contains(k) && +d.dataset.x! > c).length;
+      all.forEach((d) => d.classList.toggle('on', +d.dataset.x! > c));
+      const t = on('t'), n = on('n'); f.querySelector('[data-n=t]')!.textContent = String(t); f.querySelector('[data-n=n]')!.textContent = String(n);
+      f.querySelector('[data-say]')!.textContent = Math.abs(c - noise) < .004
+        ? `Set just above the planner's own random jitter, the alarm catches every move but also rings in ${n} of 36 quiet runs. The plan changes because the planner is unsure, not only because the world changed.`
+        : t === 35 ? `It still catches every move, with ${n} false alarms. No setting gets both rows right.`
+        : `Down to ${n} false alarm${n === 1 ? '' : 's'}, but now it misses ${35 - t} real move${35 - t === 1 ? '' : 's'}. No setting gets both rows right.`;
     };
     r.addEventListener('input', go); go();
   });
 </script>
 <style>
-  .plot { position: relative; } .row { position: relative; height: 82px; border-top: 1px solid var(--rule); }
-  .row span { position: absolute; left: 0; top: .5rem; font: 400 .92rem/1.3 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
-  i { position: absolute; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 55% 45% 50% 50%; background: var(--ink); opacity: .72; transition: opacity .15s; }
-  i.red { background: var(--accent); } i.under { opacity: .16; }
-  .cut { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+  .how { color: var(--ink-soft); font-size: 1.08rem; margin: 0 0 1.4rem; }
+  .r { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: .5rem 1.2rem; align-items: center; margin-bottom: 1.6rem; }
+  svg { width: 92px; overflow: visible; } path { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; } .j { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1 5; }
+  .r p { margin: 0; display: grid; font: 500 1rem/1.4 'Inter', system-ui, sans-serif; } .r p span:last-child { font-weight: 400; color: var(--ink-soft); }
+  .d { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(18, 1fr); gap: 7px; }
+  i { aspect-ratio: 1; border-radius: 52% 48% 55% 45% / 47% 54% 46% 53%; border: 1.5px solid var(--ink-faint); transition: background-color .2s, border-color .2s; }
+  i:nth-child(3n) { border-radius: 46% 54% 48% 52% / 55% 45% 53% 47%; }
+  i.on { background: var(--ink); border-color: var(--ink); } i.n.on { background: var(--accent); border-color: var(--accent); }
   label { display: grid; gap: .2rem; font: 400 .95rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); margin: .4rem 0 .6rem; }
   input { width: 100%; accent-color: var(--ink); height: 32px; margin: 0; }
+  figcaption { min-height: 4.6em; }
 </style>

@@ -24,7 +24,7 @@ export const news = [
   { date: 'Nov 2026', text: 'Completed Stanford\'s Probability for AI course, built on CS109, with Trust Horizon as my final project.', href: 'https://pai.stanford.edu/pai1/portfolio/G3ekgNMuJEcKuLX3mMLa9ghipnv1' },
   { date: 'Nov 2026', text: 'Notch, a case study: a world-model planner\'s changes of plan detect real events, but mostly track its own noise and uncertainty. Write-up, code and data are public.', href: 'https://vinodanbalagan.github.io/notch/' },
   { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
-  { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
+  { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts silenced in English were still answered in Tamil, all 34 times. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
   { date: 'Oct 2026', text: 'CulturalRiddles is on arXiv, with a Cohere Labs research blog I co-wrote and a public results dashboard I built.', href: 'https://arxiv.org/abs/2610.29968' },
   { date: 'Oct 2026', text: 'Finished The Architecture of Dreams, a three-part series on world models, on The Meta Gradient.', href: 'https://vinodanbalagan.substack.com/p/the-architecture-of-dreams-part-3' },
   { date: '2026', text: '2nd place, Data and Visualization track, Adaption Labs AutoScientist Challenge.', href: '/cv' },
@@ -126,6 +126,20 @@ export const writing: Essay[] = [
 export const fmtDate = (d: string) =>
   new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
+// Tools built in Stanford's Probability for AI, newest first. Screenshots are in public/img/pai.
+const PAI = (id: string) => ({ href: `${trust.portfolio}/${id}`, img: `/img/pai/${id}.webp` });
+export const tools = [
+  { title: 'Forest or farmland?', dek: 'Turns what a satellite sees into the chance that a patch of land is forest.', date: '2026-11-27', ...PAI('forest-or-farmland') },
+  { title: 'The AI doctor', dek: "Finds out whether an AI doctor's stated chances mean what they say.", date: '2026-11-16', ...PAI('ai-doctor') },
+  { title: 'Rewrite GPT-2', dek: 'Finds where GPT-2 keeps the fact that the Louvre is in Paris, then trains a copy to believe another city.', date: '2026-11-09', ...PAI('rewrite-gpt2') },
+  { title: 'Planet hunters', dek: 'Turns what the Kepler telescope saw into the chance that a dip in starlight is a planet.', date: '2026-11-03', ...PAI('planet-hunters') },
+  { title: 'The Hidden Chamber', dek: 'Finds a hollow inside a pyramid by counting muons.', date: '2026-10-30', ...PAI('hidden-chamber') },
+  { title: 'Small Art Model', dek: 'Paintings drawn by a story of random choices.', date: '2026-10-22', ...PAI('small-art-model') },
+  { title: 'Medical Test Detective', dek: 'What a positive test result really means.', date: '2026-10-20', ...PAI('medical-bayes') },
+  { title: 'Inference Time Calculator', dek: 'How many copies of an AI model until at least one fixes the bug?', date: '2026-10-14', ...PAI('inference-time') },
+  { title: 'Word Detective', dek: 'What a single word says about whether a text was written by AI.', date: '2026-10-14', ...PAI('ai-text') },
+];
+
 // Selected work on the home page, in order. `figure` names a component in src/components/figures
 // (see the map at the top of src/pages/index.astro); leave it out and `thumb` is shown instead.
 export const work: { title: string; sub: string; status: string; href: string; figure?: string; thumb?: string; tags: { label: string; href: string }[] }[] = [
@@ -138,7 +152,7 @@ export const work: { title: string; sub: string; status: string; href: string; f
   },
   {
     title: unlearn.title, figure: 'unlearning',
-    sub: 'I made a model forget 34 facts in English, then asked for them in Tamil. Did it really forget, or just learn to hide the answer?',
+    sub: 'I taught a model facts about invented people, made it forget them in English, then asked in Tamil. Did it really forget, or just learn to hide the answer?',
     status: 'Lexsi Labs AI Safety & Alignment Hackathon, November 2026.',
     href: '/research#unlearning',
     tags: [{ label: 'Interactive Space', href: unlearn.space }, { label: 'Article', href: unlearn.article }, { label: 'Code', href: unlearn.code }],

@@ -15,7 +15,9 @@ npm run dev        # http://localhost:4321
 | To add | Edit | What updates |
 | --- | --- | --- |
 | A project or job | one entry in `src/data/cv.ts` | Career chart, skills chart, plain CV and PDF |
-| An essay | one line in `writing`, `src/data/site.ts` | Writing page, home page, a tick on the career chart |
+| An essay | one line in `writing`, `src/data/site.ts` | Writing page (a row by `group`), home page, a tick on the career chart |
+| A small tool | one line in `tools`, `src/data/site.ts`, and a screenshot in `public/img/pai` | the row of tools on the home page |
+| A certificate | one line in `certs`, `src/data/cv.ts`, with a short `mark` for its seal | Resume |
 | A news item | one line in `news`, `src/data/site.ts` | Home page |
 | Work shown on the home page | one entry in `work`, `src/data/site.ts` | Home page. Give it a `thumb`, or a `figure` for an interactive one |
 | What you are heading towards | `next` in `src/data/cv.ts` | The branches at the end of the career chart |

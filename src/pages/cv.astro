@@ -135,7 +135,9 @@ const drops = [
           </div>
         ))}
         <h2 class="sec">Certifications</h2>
-        <ul class="certs">{certs.map((c) => <li>{c}</li>)}</ul>
+        <ul class="certs">{certs.map((c) => (
+          <li><span class={`seal n${c.mark.length}`} aria-hidden="true">{c.mark}</span><span><strong>{c.href ? <a href={c.href} target="_blank" rel="noopener">{c.title}</a> : c.title}</strong><small>{c.by}, {c.year}</small></span></li>
+        ))}</ul>
       </section>
     </div>
   </div>
@@ -182,8 +184,11 @@ const drops = [
   .more, .dim { color: var(--ink-soft); font-size: .98rem; }
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: .35rem 0; }
-  .certs { columns: 2; padding-left: 1.1rem; color: var(--ink-soft); font-size: .98rem; }
-  .certs li { margin-bottom: .25rem; }
+  .certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.1rem 2rem; }
+  .certs li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 1rem; align-items: center; break-inside: avoid; }
+  .certs strong { display: block; font-weight: 500; font-size: 1.08rem; line-height: 1.25; } .certs small { font: 400 .88rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
+  .seal { width: 52px; height: 52px; display: grid; place-items: center; background: var(--accent); color: var(--bg); border-radius: 7px 9px 6px 10px / 9px 6px 10px 7px; box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4px var(--bg); font-size: 1.75rem; line-height: 1; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .seal.n2 { font-size: 1.45rem; } .seal.n3 { font-size: 1.05rem; } .seal.n4 { font-size: 1.1rem; font-style: italic; } .certs li:nth-child(even) .seal { transform: rotate(-2deg); }
 
   @media (max-width: 860px) {
     .cv { grid-template-columns: 1fr; }
@@ -192,6 +197,8 @@ const drops = [
   @media print {
     .cv { grid-template-columns: 200px 1fr; gap: 1.5rem; padding: 0; border: 0; }
     .sticky { position: static; }
-      .entry { break-inside: avoid; }
+    .entry { break-inside: avoid; }
+    .certs { grid-template-columns: 1fr 1fr; gap: .35rem 1rem; } .certs li { grid-template-columns: 1fr; } .seal { display: none; }
+    .certs strong { display: inline; font-size: .9rem; } .certs small { font-size: .78rem; margin-left: .4rem; }
   }
 </style>
