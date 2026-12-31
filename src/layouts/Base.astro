@@ -7,7 +7,7 @@ import { site } from '../data/site';
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
 // Link-preview image (LinkedIn, Slack, etc.): a frame of the home page.
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL('/og-ink-stroke.png', Astro.site);
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ML research`;
 ---
 <!doctype html>
@@ -24,7 +24,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ML resea
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
-    <meta property="og:image:alt" content="Vinod Anbalagan, with an ink brush stroke branching into imagined futures" />
+    <meta property="og:image:alt" content="A bold ink brush stroke that ends in a fan of fine branches, one of them reaching a red square" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
