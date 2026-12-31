@@ -20,7 +20,7 @@ const all = [...writing].sort((a, b) => b.date.localeCompare(a.date)), top = all
       <a class="btn" href={links.substack} target="_blank" rel="noopener">Subscribe on Substack</a>
     </div>
     <a class="top" href={top.href} target="_blank" rel="noopener">
-      <span class="cover">{top.img && <img src={top.img.replace('w_480,h_300', 'w_1200,h_750')} alt="" onerror="this.remove()" />}</span>
+      <span class:list={['cover', { whole: top.img?.includes('.gif') }]}>{top.img && <><img class="fill" src={top.img} alt="" onerror="this.remove()" /><img src={top.img.replace('w_720', 'w_1200')} alt="" onerror="this.remove()" /></>}</span>
       <small>Newest, {fmtDate(top.date)}</small><strong>{top.title}</strong>
     </a>
   </header>
@@ -45,7 +45,7 @@ const all = [...writing].sort((a, b) => b.date.localeCompare(a.date)), top = all
   h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); line-height: 1; margin-bottom: 1.3rem; text-wrap: balance; }
   .head p { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); max-width: 36ch; }
   .top { display: grid; gap: .3rem; text-decoration: none; }
-  .cover { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--bg-soft); margin-bottom: .6rem; } .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--bg-soft); margin-bottom: .6rem; } .cover { position: relative; } .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .whole img { object-fit: contain; } .whole .fill { object-fit: cover; filter: blur(22px); transform: scale(1.25); }
   .top strong { font-weight: 500; font-size: 1.7rem; line-height: 1.2; } .top:hover strong { color: var(--accent); }
   small { font: 400 .9rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-faint); }
   .view { display: flex; margin-bottom: 2rem; } .view button { font: 500 .92rem/1 'Inter', system-ui, sans-serif; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }

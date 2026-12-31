@@ -100,9 +100,9 @@ export interface Essay {
 
 const S = links.substack + '/p/';
 
-// Thumbnails: Substack cover images, resized and cropped by Substack's image CDN.
+// Thumbnails: Substack cover images, resized by Substack's image CDN.
 const sub = (file: string) =>
-  'https://substackcdn.com/image/fetch/w_480,h_300,c_fill,f_auto,q_auto:good,g_auto/' +
+  'https://substackcdn.com/image/fetch/w_720,c_limit,f_auto,q_auto:good/' +
   encodeURIComponent('https://substack-post-media.s3.amazonaws.com/public/images/' + file);
 export const COHERE_IMG = 'https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cf26294b858a2a8755d915258c671d8cbf2316b2-1920x1080.svg';
 

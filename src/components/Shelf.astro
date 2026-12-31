@@ -1,56 +1,46 @@
 ---
-// A row of essay covers that scrolls sideways: drag, swipe, arrow buttons, or Tab through the links.
+// An even grid of covers: equal size, inside the page margins, with titles, text and dates lined up across each row.
+// `cols` is the number per row on a wide screen. Animated figures (.gif) are shown whole; photos fill the cover.
 import { fmtDate } from '../data/site';
 interface Item { title: string; dek: string; date: string; href: string; img?: string; byline?: string }
-interface Props { title: string; items: Item[]; level?: 'h2' | 'h3' }
-const { title, items, level: H = 'h2' } = Astro.props;
+interface Props { title: string; items: Item[]; cols?: 3 | 5; ratio?: string }
+const { title, items, cols = 5, ratio = '16 / 9' } = Astro.props;
 ---
-<section class="shelf" data-shelf aria-label={title}>
-  <div class="top"><H>{title}</H>
-    <div class="nav"><button type="button" data-d="-1" aria-label={`Back through ${title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-d="1" aria-label={`Forward through ${title}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
-  </div>
-  <ul>
+<section class="shelf" aria-label={title}>
+  <h2>{title}</h2>
+  <ul class={`c${cols}`} style={`--ratio:${ratio}`}>
     {items.map((e) => (
       <li><a href={e.href} target="_blank" rel="noopener">
-        <span class="cover"><b aria-hidden="true">{e.title}</b>{e.img && <img src={e.img} alt="" loading="lazy" onerror="this.remove()" />}</span>
+        <span class:list={['cover', { whole: e.img?.includes('.gif') }]}>
+          <b aria-hidden="true">{e.title}</b>
+          {e.img?.includes('.gif') && <img class="fill" src={e.img} alt="" loading="lazy" onerror="this.remove()" />}
+          {e.img && <img src={e.img} alt="" loading="lazy" onerror="this.remove()" />}
+        </span>
         <strong>{e.title}</strong>
         <span class="dek">{e.dek}</span>
-        <small>{e.byline ?? fmtDate(e.date)}</small>
+        <small>{fmtDate(e.date)}{e.byline && <span>{e.byline}</span>}</small>
       </a></li>
     ))}
   </ul>
 </section>
-<script>
-  document.querySelectorAll<HTMLElement>('[data-shelf]').forEach((s) => {
-    const ul = s.querySelector('ul')!, [back, fwd] = s.querySelectorAll<HTMLButtonElement>('[data-d]');
-    const sync = () => {
-      const max = ul.scrollWidth - ul.clientWidth;
-      s.classList.toggle('fits', max < 4); back.disabled = ul.scrollLeft < 4; fwd.disabled = ul.scrollLeft > max - 4;
-    };
-    [back, fwd].forEach((b) => b.addEventListener('click', () => ul.scrollBy({ left: +b.dataset.d! * ul.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
-    ul.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(ul); sync();
-  });
-</script>
 <style>
-  .shelf { margin-bottom: clamp(2.4rem, 5vw, 3.8rem); }
-  .top { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
-  .nav { display: flex; gap: .4rem; } .fits .nav { display: none; }
-  button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
-  button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); } button:disabled { opacity: .35; cursor: default; }
-  svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  /* bleed to the right edge of the window, so a cut-off cover says there is more */
-  ul { --edge: max(1.25rem, calc((100vw - 1320px) / 2), 4.5vw); list-style: none; display: flex; gap: 1.3rem; padding: 6px; margin: -6px; margin-right: calc(-1 * var(--edge)); padding-right: var(--edge); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 6px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  ul::-webkit-scrollbar { display: none; }
-  li { flex: 0 0 clamp(250px, 25vw, 340px); scroll-snap-align: start; }
-  a { display: grid; gap: .3rem; text-decoration: none; align-content: start; }
-  .cover { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: var(--bg-soft); margin-bottom: .5rem; }
-  .cover b { position: absolute; inset: 0; padding: 1.1rem; font-weight: 400; font-style: italic; font-size: 1.5rem; line-height: 1.15; color: var(--ink-faint); overflow: hidden; }
-  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: var(--bg-soft); transition: transform .5s cubic-bezier(.2, .7, .3, 1); }
+  .shelf { margin-bottom: clamp(2.8rem, 5vw, 4.2rem); }
+  h2 { margin-bottom: 1.1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 1.5rem; }
+  .c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  li, a { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .35rem; }
+  li { margin-bottom: 2rem; } a { text-decoration: none; }
+  .cover { position: relative; aspect-ratio: var(--ratio); border-radius: 6px; overflow: hidden; background: var(--bg-soft); margin-bottom: .4rem; }
   .cover::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--rule); border-radius: inherit; }
-  a:hover img, a:focus-visible img { transform: scale(1.05); }
-  strong { font-weight: 500; font-size: 1.28rem; line-height: 1.2; } a:hover strong { color: var(--accent); }
-  .dek { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  small { font: 400 .86rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-faint); }
-  @media (max-width: 600px) { li { flex-basis: 72vw; } }
-  @media (prefers-reduced-motion: reduce) { .cover img { transition: none; } }
+  .cover b { position: absolute; inset: 0; padding: .9rem; font-weight: 400; font-style: italic; font-size: 1.2rem; line-height: 1.15; color: var(--ink-faint); overflow: hidden; }
+  .cover:has(img) b { visibility: hidden; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .3, 1); }
+  .whole img { object-fit: contain; } .whole .fill { object-fit: cover; filter: blur(14px); transform: scale(1.25); }
+  a:hover img:not(.fill), a:focus-visible img:not(.fill) { transform: scale(1.04); }
+  strong { font-weight: 500; font-size: 1.16rem; line-height: 1.22; } .c3 strong { font-size: 1.35rem; } a:hover strong { color: var(--accent); }
+  .dek { color: var(--ink-soft); font-size: 1rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  small { font: 400 .84rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-faint); } small span { display: block; }
+  @media (max-width: 1080px) { .c5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { ul.c5, ul.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; } strong, .c3 strong { font-size: 1.05rem; } .dek { display: none; } li, a { grid-row: span 3; } li { margin-bottom: 1.4rem; } }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } }
 </style>

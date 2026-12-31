@@ -9,7 +9,7 @@ import Shelf from '../components/Shelf.astro';
 import { site, links, news, work, tools, trust, writing } from '../data/site';
 
 const figures: Record<string, any> = { riddles: Riddles, unlearning: Unlearning, trust: Trust, notch: Notch };
-const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 7);
+const latest = [...writing].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
 const ext = (h: string) => (h.startsWith('http') ? '_blank' : undefined);
 const contact = [
   { label: 'Email', href: `mailto:${site.email}` },
@@ -63,7 +63,7 @@ const contact = [
   </section>
 
   <section class="wrap tools" data-run>
-    <Shelf title="Nine small tools for thinking in chances" items={tools} />
+    <Shelf title="Nine small tools for thinking in chances" items={tools} cols={3} ratio="4 / 3" />
     <p class="more">I built these in Stanford University's Probability for AI. Pick one and it runs right here. <a href={trust.portfolio} target="_blank" rel="noopener">See the verified portfolio</a></p>
   </section>
 
