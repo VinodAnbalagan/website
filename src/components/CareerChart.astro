@@ -1,0 +1,83 @@
+---
+import { experience, projects, education, fields, next, between, skillList, type Entry } from '../data/cv';
+import { writing, fmtDate } from '../data/site';
+
+const essayField: Record<string, string> = {
+  'Learning & world models': 'World models and robots',
+  'Research blogs': 'Language and evaluation',
+  'Interpretability & safety': 'Language and evaluation',
+  'Data & evaluation': 'Language and evaluation',
+  Perspectives: 'Machine learning',
+};
+const pick = (kind: string) => (e: Entry) => ({ ...e, kind });
+const items = [
+  ...experience.map(pick('role')), ...education.map(pick('study')), ...projects.map(pick('project')),
+  ...writing.map((w, i) => ({
+    id: `essay-${i}`, kind: 'essay', title: w.title, short: w.title, org: w.byline ?? 'The Meta Gradient', date: fmtDate(w.date),
+    from: w.date.slice(0, 7), day: +w.date.slice(8, 10), to: w.date.slice(0, 7), field: essayField[w.group], skills: [], points: [w.dek], links: [{ label: 'Read it', href: w.href }],
+  })),
+];
+const all = [...experience, ...projects];
+const used = skillList.map((s) => ({ s, n: all.filter((e) => e.skills.includes(s)).length })).filter((k) => k.n).sort((a, b) => b.n - a.n);
+const today = new Date().toISOString().slice(0, 7);
+---
+<div class="skillpick" role="group" aria-label="Highlight a skill on the career chart" data-skillpick>
+  {used.map((k) => <button type="button" aria-pressed="false" data-skill={k.s}>{k.s}</button>)}
+</div>
+<div class="career" data-career>
+  <div class="scroll" tabindex="0" role="group" aria-label="Career chart. The same information is in the plain CV below.">
+    <svg></svg>
+  </div>
+  <p class="swipe">Swipe the chart sideways for earlier years and what comes next.</p>
+  <aside aria-live="polite">
+    <p class="hint">Select any mark to read about it.</p>
+  </aside>
+  <ul class="key">
+    <li><svg width="34" height="12" aria-hidden="true"><path d="M1 6 Q10 2 18 5 T33 5 L33 8 Q20 11 10 9 T1 7Z" /></svg>Role or degree</li>
+    <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" /></svg>Project</li>
+    <li><svg width="8" height="14" aria-hidden="true"><path d="M3 1h2v12H3z" /></svg>Essay</li>
+    <li class="soft">Time is stretched from 2025, where most of the work is. The pale branches are what comes next, not a forecast.</li>
+  </ul>
+</div>
+<script type="application/json" id="career-data" set:html={JSON.stringify({ items, fields, next, between, today }).replace(/</g, '\\u003c')} />
+<script>import '../scripts/career';</script>
+
+<style is:global>
+  .skillpick { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; margin-bottom: 1.6rem; }
+  .skillpick button { font: 400 .95rem/1.2 'Inter', system-ui, sans-serif; min-height: 36px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); cursor: pointer; }
+  .skillpick button:hover, .skillpick button[aria-pressed='true'] { color: var(--accent); }
+  .skillpick button[aria-pressed='true'] { border-color: var(--accent); }
+  @media (max-width: 760px) { .skillpick { flex-wrap: nowrap; overflow-x: auto; } .skillpick button { flex: none; min-height: 44px; } }
+  .career { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  .career .scroll { grid-column: 1 / -1; grid-row: 1; }
+  .career .scroll { overflow-x: auto; }
+  .career svg { display: block; }
+  .career .scroll svg { font: 500 14px 'Inter', system-ui, sans-serif; }
+  .career text { fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .career text.soft { fill: var(--ink-faint); font-weight: 400; }
+  .career text.next { font: 400 18px 'Newsreader', Georgia, serif; fill: var(--ink-soft); }
+  .career .ink { fill: var(--ink); }
+  .career .guide { stroke: var(--rule); }
+  .career .fan { fill: none; stroke: var(--ink); }
+  .career .it { cursor: pointer; transition: opacity .3s; outline: none; }
+  .career .it .mark { fill: var(--ink); }
+  .career .it .ring { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .45s ease; }
+  .career .it.on .ring, .career .it:focus-visible .ring { stroke-dashoffset: 6; opacity: 1; }
+  .career .it:hover text { fill: var(--accent); }
+  .career .it.on text { fill: var(--accent); }
+  .career .it.off { opacity: .14; }
+  .career aside { grid-column: 2; grid-row: 1 / 3; align-self: start; margin-top: var(--free, 0); min-height: 24rem; border-top: 2px solid var(--ink); padding-top: .9rem; background: var(--bg); z-index: 1; }
+  .career aside h3 { font-size: 1.4rem; line-height: 1.18; margin-bottom: .35rem; }
+  .career aside p, .career aside li { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+  .career aside ul { padding-left: 1.05rem; margin: .6rem 0; }
+  .career aside li { margin-bottom: .45rem; }
+  .career aside.many ul { columns: 2; column-gap: 2rem; } .career aside.many li { break-inside: avoid; }
+  .career aside .where { font: 400 .88rem/1.45 'Inter', system-ui, sans-serif; margin: 0 0 .7rem; }
+  .career .key { grid-column: 1; grid-row: 2; align-content: start; list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding: 0 2.5rem 0 0; margin: 1.2rem 0 0; font: 400 .88rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); }
+  .career .key li { display: flex; align-items: center; gap: .5rem; }
+  .career .key svg { flex: none; fill: var(--ink); }
+  .career .swipe { display: none; font: 400 .88rem/1.4 'Inter', system-ui, sans-serif; color: var(--ink-soft); margin: .6rem 0 0; }
+  @media (max-width: 1230px) { .career .swipe { display: block; grid-column: 1; grid-row: 3; } }
+  @media (max-width: 1100px) { .career { display: block; } .career aside { margin-top: 1rem; min-height: 15rem; } }
+  @media (max-width: 800px) { .career aside.many ul { columns: 1; } }
+</style>

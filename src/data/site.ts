@@ -18,26 +18,13 @@ export const site = {
     'Open to research engineer, research assistant, and research internship opportunities, as well as funded MS/PhD positions, in world models, embodied AI and robot learning, representation learning, multimodal AI, and scientific ML.',
 };
 
-// Home banner: "Serene Japanese Zen Garden in Spring" by Leongsan Tung on Pexels (free Pexels licence).
-export const banner = {
-  src: 'https://images.pexels.com/photos/35145770/pexels-photo-35145770.jpeg?auto=compress&cs=tinysrgb&w=2400',
-  credit: 'Leongsan Tung',
-  page: 'https://www.pexels.com/photo/serene-japanese-zen-garden-in-spring-35145770/',
-};
-
-export const themes = [
-  { title: 'World models', text: 'Learning models of the world that agents can plan and act with, and checking what those models really capture.' },
-  { title: 'Architectures and learning algorithms', text: 'How different model designs and training methods change what a world model learns, and how well it holds up.' },
-  { title: 'Robot learning', text: 'Robots are where world models meet physics, real time and limited compute, so they are where ideas get tested.' },
-];
-
 // Short, dated items for the home page. Newest first.
 export const news = [
   { date: 'Dec 2026', text: 'New essay: Teaching a Pipeline to Hear Silent Films. Three multimodal experiments in Pixeltable: silent-film Foley, a hallucination checker, and a lecture in five languages.', href: 'https://vinodanbalagan.substack.com/p/teaching-a-pipeline-to-hear-silent' },
   { date: 'Nov 2026', text: 'Completed Stanford\'s Probability for AI course, built on CS109, with Trust Horizon as my final project.', href: 'https://pai.stanford.edu/pai1/portfolio/G3ekgNMuJEcKuLX3mMLa9ghipnv1' },
   { date: 'Nov 2026', text: 'Notch, a case study: a world-model planner\'s changes of plan detect real events, but mostly track its own noise and uncertainty. Write-up, code and data are public.', href: 'https://vinodanbalagan.github.io/notch/' },
   { date: 'Nov 2026', text: 'Trust Horizon: over 1,200 world-model dreams, the model\'s own uncertainty signals proved good alarms but not forecasts. Interactive explainer is live.', href: 'https://vinodanbalagan.github.io/trust-horizon/' },
-  { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts unlearned in English were still answered in Tamil, 34 of 34. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
+  { date: 'Nov 2026', text: 'New project: Where Does Forgotten Knowledge Go? Facts silenced in English were still answered in Tamil, all 34 times. Interactive explainer, models and every run log are public.', href: '/research#unlearning' },
   { date: 'Oct 2026', text: 'CulturalRiddles is on arXiv, with a Cohere Labs research blog I co-wrote and a public results dashboard I built.', href: 'https://arxiv.org/abs/2610.29968' },
   { date: 'Oct 2026', text: 'Finished The Architecture of Dreams, a three-part series on world models, on The Meta Gradient.', href: 'https://vinodanbalagan.substack.com/p/the-architecture-of-dreams-part-3' },
   { date: '2026', text: '2nd place, Data and Visualization track, Adaption Labs AutoScientist Challenge.', href: '/cv' },
@@ -113,9 +100,9 @@ export interface Essay {
 
 const S = links.substack + '/p/';
 
-// Thumbnails: Substack cover images, resized and cropped by Substack's image CDN.
+// Thumbnails: Substack cover images, resized by Substack's image CDN.
 const sub = (file: string) =>
-  'https://substackcdn.com/image/fetch/w_480,h_300,c_fill,f_auto,q_auto:good,g_auto/' +
+  'https://substackcdn.com/image/fetch/w_720,c_limit,f_auto,q_auto:good/' +
   encodeURIComponent('https://substack-post-media.s3.amazonaws.com/public/images/' + file);
 export const COHERE_IMG = 'https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cf26294b858a2a8755d915258c671d8cbf2316b2-1920x1080.svg';
 
@@ -138,3 +125,50 @@ export const writing: Essay[] = [
 
 export const fmtDate = (d: string) =>
   new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Tools built in Stanford's Probability for AI, newest first. Screenshots are in public/img/pai.
+const PAI = (id: string) => ({ href: `${trust.portfolio}/${id}`, img: `/img/pai/${id}.webp` });
+export const tools = [
+  { title: 'Forest or farmland?', dek: 'Turns what a satellite sees into the chance that a patch of land is forest.', date: '2026-11-27', ...PAI('forest-or-farmland') },
+  { title: 'The AI doctor', dek: "Finds out whether an AI doctor's stated chances mean what they say.", date: '2026-11-16', ...PAI('ai-doctor') },
+  { title: 'Rewrite GPT-2', dek: 'Finds where GPT-2 keeps the fact that the Louvre is in Paris, then trains a copy to believe another city.', date: '2026-11-09', ...PAI('rewrite-gpt2') },
+  { title: 'Planet hunters', dek: 'Turns what the Kepler telescope saw into the chance that a dip in starlight is a planet.', date: '2026-11-03', ...PAI('planet-hunters') },
+  { title: 'The Hidden Chamber', dek: 'Finds a hollow inside a pyramid by counting muons.', date: '2026-10-30', ...PAI('hidden-chamber') },
+  { title: 'Small Art Model', dek: 'Paintings drawn by a story of random choices.', date: '2026-10-22', ...PAI('small-art-model') },
+  { title: 'Medical Test Detective', dek: 'What a positive test result really means.', date: '2026-10-20', ...PAI('medical-bayes') },
+  { title: 'Inference Time Calculator', dek: 'How many copies of an AI model until at least one fixes the bug?', date: '2026-10-14', ...PAI('inference-time') },
+  { title: 'Word Detective', dek: 'What a single word says about whether a text was written by AI.', date: '2026-10-14', ...PAI('ai-text') },
+];
+
+// Selected work on the home page, in order. `figure` names a component in src/components/figures
+// (see the map at the top of src/pages/index.astro); leave it out and `thumb` is shown instead.
+export const work: { title: string; sub: string; status: string; href: string; figure?: string; thumb?: string; tags: { label: string; href: string }[] }[] = [
+  {
+    title: 'CulturalRiddles', figure: 'riddles',
+    sub: 'Original riddles from 62 communities in 51 languages, and what 28 model configurations get wrong about them. I am co-first author and cross-team lead, with the Cohere Labs Open Science Community.',
+    status: 'arXiv preprint, October 2026. Presented at MRL 2026 (EMNLP), under review at TACL.',
+    href: '/research#culturalriddles',
+    tags: [{ label: 'Paper', href: arxiv.url }, { label: 'Blog', href: riddles.blog }, { label: 'Dashboard', href: riddles.dashboard }, { label: 'Dataset', href: riddles.dataset }],
+  },
+  {
+    title: unlearn.title, figure: 'unlearning',
+    sub: 'I taught a model facts about invented people, made it forget them in English, then asked in Tamil. Did it really forget, or just learn to hide the answer?',
+    status: 'Lexsi Labs AI Safety & Alignment Hackathon, November 2026.',
+    href: '/research#unlearning',
+    tags: [{ label: 'Interactive Space', href: unlearn.space }, { label: 'Article', href: unlearn.article }, { label: 'Code', href: unlearn.code }],
+  },
+  {
+    title: trust.title, figure: 'trust',
+    sub: "When do world-model dreams break? Over 1,200 dreams, a model's own uncertainty signals proved good alarms, not forecasts: no warning before the median break.",
+    status: `${trust.context}, ${trust.date}.`,
+    href: '/research#trust-horizon',
+    tags: [{ label: 'Interactive explainer', href: trust.app }, { label: 'Code', href: trust.code }, { label: 'Course portfolio', href: trust.portfolio }],
+  },
+  {
+    title: project.name, figure: 'notch',
+    sub: "What does a change of plan measure? A world-model planner's changes of plan detect real events, but mostly track the planner's own noise and uncertainty.",
+    status: 'Case study, independent research, November 2026.',
+    href: '/research#notch',
+    tags: [{ label: 'Write-up', href: project.page }, { label: 'Code and data', href: project.code }],
+  },
+];

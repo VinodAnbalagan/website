@@ -1,6 +1,6 @@
 # vinodanbalagan · personal site
 
-Astro static site, deployed on Vercel.
+Astro static site, deployed on Vercel. Every push to `main` redeploys; pull requests get a preview link.
 
 ## Run locally
 
@@ -10,23 +10,31 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-## Edit content
+## Add something new
 
-Almost everything lives in `src/data/site.ts`: links, the current project (`project`), Lab steps and their status (`paperLab`), and the writing list.
-When a Lab project ships, set its `status` to `'shipped'` and add an `href`.
+| To add | Edit | What updates |
+| --- | --- | --- |
+| A project or job | one entry in `src/data/cv.ts` | Career chart, skills chart, plain CV and PDF |
+| An essay | one line in `writing`, `src/data/site.ts` | Writing page (an even row by `group`), home page, a tick on the career chart |
+| A small tool | one line in `tools`, `src/data/site.ts`, and a screenshot in `public/img/pai` | the grid of tools on the home page, which runs each one live in a panel |
+| A certificate | one line in `certs`, `src/data/cv.ts`, with a short `mark` for its seal | Resume |
+| A news item | one line in `news`, `src/data/site.ts` | Home page |
+| Work shown on the home page | one entry in `work`, `src/data/site.ts` | Home page. Give it a `thumb`, or a `figure` for an interactive one |
+| What you are heading towards | `next` in `src/data/cv.ts` | The branches at the end of the career chart |
+| Bio | `site.about` in `src/data/site.ts` | Home page |
 
-| Page | File |
-| --- | --- |
-| Home | `src/pages/index.astro` |
-| Research (Notch, CulturalRiddles) | `src/pages/research.astro` |
-| Lab | `src/pages/lab.astro` |
-| Writing | `src/pages/writing.astro` |
-| CV | `src/pages/cv.astro` |
-| Hero animation (Notch) | `src/components/KeepsakeHero.astro` |
-| Colours, fonts, light/dark themes | `src/styles/global.css` |
+A CV entry needs `from` / `to` dates, a `field` (its row on the chart) and `skills` (its marks on the skills chart).
+The charts lay themselves out, so labels find their own space. A misspelt field or skill is underlined in the editor.
 
-## Deploy
+A new interactive figure is a component in `src/components/figures/`, listed at the top of `src/pages/index.astro`.
 
-1. Push this folder to a GitHub repo (for example `VinodAnbalagan/website`).
-2. In Vercel: Add New → Project → import the repo. Vercel detects Astro automatically. Deploy.
-3. Every push to `main` redeploys.
+## How the moving parts work
+
+- **Home page brush** (`src/scripts/world-model.ts`): a real, small world model. It learns hidden currents online with
+  Bayesian regression, and plans by imagining. The fan is one plan rolled out in 16 worlds sampled from what it believes,
+  so it is wide only where the model is unsure.
+- **Ink** (`src/scripts/ink-fluid.ts`): a WebGL fluid solver. Without WebGL the brush is drawn as a plain line.
+- **Career chart** (`src/scripts/career.ts`): SVG drawn from `src/data/cv.ts`.
+- **Trust Horizon and Notch figures**: data copied from those repositories (`src/data/trust-survival.json`, `src/data/notch-points.json`).
+
+Visitors who ask their device for reduced motion get still frames. Colours and themes are in `src/styles/global.css`.
